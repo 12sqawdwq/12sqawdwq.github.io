@@ -397,7 +397,7 @@ const board = `<div class="devboard" lang="zh-CN">
   <div class="dev-summary"><strong>学习进度</strong> <output></output><progress aria-label="已掌握卡片" max="${titles.size}" value="0"></progress></div>
   <div class="dev-controls"><label>掌握状态 <select data-filter><option>全部</option>${["未开始","学习中","已掌握","需复习"].map(s=>`<option>${s}</option>`).join("")}</select></label><small>展开卡片查看练习和前置知识</small></div>
   ${phases.map(({phase,label,cards},i)=>`<div class="dev-row" data-layer="${i}"><div class="dev-phase"><small>L${i+1}</small><strong>${phase}</strong><small>${label}</small></div><div class="dev-cards">${cards.map(([id,title,keywords,deps,task,url,source])=>`<details data-card="${id}" data-deps="${deps.join(" ")}"><summary><small>阶段 ${i+1} <span>未开始</span></small><strong>${title}</strong><small>${keywords}</small></summary><div class="dev-detail"><p>前置：${deps.map(d=>titles.get(d)).join("、") || "无"}</p><p>${task}</p><a href="${url}">${source} ↗</a><label>我的状态 <select aria-label="${title}掌握状态">${["未开始","学习中","已掌握","需复习"].map(s=>`<option>${s}</option>`).join("")}</select></label></div></details>`).join("")}</div></div>`).join("")}
-  <small class="dev-note">蓝色边框表示前置知识，橙色边框表示后续应用。进度保存在当前浏览器中。</small>
+  <small class="dev-note">展开卡片可固定其依赖关系：蓝框为前置知识，橙框为后续应用。收起卡片即可清除高亮。进度保存在当前浏览器中。</small>
 </div>`;
 await writeRoute("/devops/", layout({title:"DevOps 学习看板",description:"DevOps 与 SRE 分层学习路线",route:"/devops/",active:"learning",lang:"zh-CN",body:`<h1>DevOps 学习看板</h1>${board}`,script:boardScript}));
 const homeBody = `

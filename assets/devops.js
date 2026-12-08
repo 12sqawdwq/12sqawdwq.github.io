@@ -17,6 +17,7 @@ function refresh() {
     card.querySelector('summary span').textContent = status;
     if (status === '已掌握') mastered++;
     card.hidden = filter.value !== '全部' && filter.value !== status;
+    if (card.hidden) card.open = false;
   }
   for (const row of board.querySelectorAll('.dev-row')) row.hidden = !row.querySelector('details:not([hidden])');
   board.querySelector('progress').value = mastered;
@@ -31,9 +32,6 @@ function trace(target) {
   }
 }
 for (const card of cards) {
-  card.addEventListener('pointerenter', () => trace(card));
-  card.addEventListener('pointerleave', () => trace(board.querySelector('details[open]:not([hidden])')));
-  card.addEventListener('focusin', () => trace(card));
   card.addEventListener('toggle', () => {
     if (card.open) {
       for (const other of cards) if (other !== card) other.open = false;
@@ -47,5 +45,5 @@ for (const card of cards) {
     refresh();
   });
 }
-filter.addEventListener('change', () => { refresh(); trace(null); });
+filter.addEventListener('change', refresh);
 refresh();

@@ -6,7 +6,7 @@ Live site: <https://ziyu.mnilab.cn/>
 
 ## Content model
 
-Edit `content/devops.json` for the five-layer DevOps study board and `content/learning.md` for its reading list. The homepage (`/#learning`) and standalone board (`/devops/`) share browser-local progress independently of MPCE.
+Edit `content/devops.json` for the five-layer DevOps study board and `content/learning.md` for its reading list. Open a card to pin its prerequisite and follow-on highlights; moving the pointer or keyboard focus leaves them in place. The homepage (`/#learning`) and standalone board (`/devops/`) share browser-local progress independently of MPCE.
 
 Public notebook entries live in `content/writing/`. Each Markdown file requires frontmatter for:
 
