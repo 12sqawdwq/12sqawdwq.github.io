@@ -465,6 +465,22 @@ footer{
   color:var(--muted);
   font-size:.82rem
 }
+.devboard{color-scheme:light;background:#fff;color:#172538;border:1px solid #c3ccd8;border-radius:9px;padding:clamp(.65rem,2vw,1.25rem);margin:1rem 0 2rem;font: .92rem/1.5 system-ui,sans-serif}
+.dev-summary,.dev-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.dev-summary{padding:.8rem 1rem;border:1px solid #d4deeb;border-radius:8px}
+.dev-summary progress{width:100%;height:.65rem;accent-color:#2464cb}
+.dev-controls{padding:1rem 0;color:#405572}
+.devboard select{font:inherit;color:#243850;background:white;border:1px solid #acbacd;border-radius:5px;padding:.25rem}
+.dev-row{--tone:#34475e;display:grid;grid-template-columns:8rem 1fr;border:1px solid color-mix(in srgb,var(--tone) 48%,white);border-radius:10px;background:color-mix(in srgb,var(--tone) 6%,white);margin-bottom:.85rem}
+.dev-row[data-layer="1"]{--tone:#275fc5}.dev-row[data-layer="2"]{--tone:#7141b5}.dev-row[data-layer="3"]{--tone:#13776c}.dev-row[data-layer="4"]{--tone:#855121}
+.dev-phase{background:var(--tone);color:white;border-radius:8px 0 0 8px;display:grid;align-content:center;text-align:center;padding:.65rem;gap:.1rem}
+.dev-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;padding:.65rem;align-items:start}
+.devboard details{background:#fff;border:1px solid #aebed0;border-radius:8px;min-width:0}
+.devboard summary{display:grid;gap:.3rem;padding:.7rem;cursor:pointer}.devboard summary small{color:#4e6176}.devboard summary span{float:right;border-radius:1rem;background:#edf1f6;padding:0 .4rem}
+.devboard .upstream{outline:2px solid #375bc9}.devboard .downstream{outline:2px solid #b95a14}.devboard details[open]{border-color:var(--tone)}
+.dev-detail{border-top:1px solid #dae1ea;padding:.7rem}.dev-detail p{margin:0 0 .55rem;color:#243850}.dev-detail a{color:#264fa2}.dev-detail label{display:block;margin-top:.7rem}.dev-note{color:#46596f}
+.devboard [hidden]{display:none}.devboard.empty .dev-controls:after{content:'没有符合此状态的卡片。';width:100%}
+@media(max-width:760px){.dev-row{grid-template-columns:1fr}.dev-phase{display:flex;align-items:center;gap:.6rem;border-radius:8px 8px 0 0}.dev-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}}
 @media(max-width:620px){
   .wide-figure{
     width:calc(100vw - 1.25rem)

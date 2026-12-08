@@ -45,6 +45,7 @@ async function htmlFiles(directory) {
 
 const generated = [
   path.join(ROOT, "index.html"),
+  path.join(ROOT, "devops", "index.html"),
   path.join(ROOT, "12sqwdwq.github.io", "index.html"),
   path.join(ROOT, "docs", "html", "jetbrains-network-validation", "index.html"),
   ...(await htmlFiles(path.join(ROOT, "writing"))),
@@ -79,11 +80,10 @@ for (const [file, html] of htmlCache) {
   if ((html.match(/<link rel="canonical"/g) ?? []).length !== 1) {
     errors.push(`${relative}: expected one canonical link`);
   }
-  // The only permitted script is the MPCE iframe sizer, once, on the homepage.
-  const allowedScripts = relative === "index.html" ? 1 : 0;
-  const pageScripts = (html.match(/<script\b/gi) ?? []).length;
-  const knownScripts = html.split(MPCE_EMBED_SCRIPT_TAG).length - 1;
-  if (pageScripts !== knownScripts || knownScripts > allowedScripts) {
+  let checkedHtml = html;
+  if (relative === "index.html") checkedHtml = checkedHtml.replace(MPCE_EMBED_SCRIPT_TAG, "");
+  if (["index.html", "devops/index.html"].includes(relative)) checkedHtml = checkedHtml.replace(`<script defer src="${site.basePath}/assets/devops.js"></script>`, "");
+  if (/<script\b/i.test(checkedHtml)) {
     errors.push(`${relative}: script element is not allowed`);
   }
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);

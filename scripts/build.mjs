@@ -390,6 +390,16 @@ for (const directory of GENERATED_DIRS) await rm(directory, { recursive: true, f
 const selectedProjects = projects.filter((project) => project.selected);
 const latest = sorted.slice(0, 5);
 const interests = usedTopics.slice(0, 8);
+const phases = JSON.parse(await readFile(path.join(ROOT, "content/devops.json"), "utf8"));
+const titles = new Map(phases.flatMap(p => p.cards.map(([id, title]) => [id, title])));
+const boardScript = `<script defer src="${href("/assets/devops.js")}"></script>`;
+const board = `<div class="devboard" lang="zh-CN">
+  <div class="dev-summary"><strong>学习进度</strong> <output></output><progress aria-label="已掌握卡片" max="${titles.size}" value="0"></progress></div>
+  <div class="dev-controls"><label>掌握状态 <select data-filter><option>全部</option>${["未开始","学习中","已掌握","需复习"].map(s=>`<option>${s}</option>`).join("")}</select></label><small>展开卡片查看练习和前置知识</small></div>
+  ${phases.map(({phase,label,cards},i)=>`<div class="dev-row" data-layer="${i}"><div class="dev-phase"><small>L${i+1}</small><strong>${phase}</strong><small>${label}</small></div><div class="dev-cards">${cards.map(([id,title,keywords,deps,task,url,source])=>`<details data-card="${id}" data-deps="${deps.join(" ")}"><summary><small>阶段 ${i+1} <span>未开始</span></small><strong>${title}</strong><small>${keywords}</small></summary><div class="dev-detail"><p>前置：${deps.map(d=>titles.get(d)).join("、") || "无"}</p><p>${task}</p><a href="${url}">${source} ↗</a><label>我的状态 <select aria-label="${title}掌握状态">${["未开始","学习中","已掌握","需复习"].map(s=>`<option>${s}</option>`).join("")}</select></label></div></details>`).join("")}</div></div>`).join("")}
+  <small class="dev-note">蓝色边框表示前置知识，橙色边框表示后续应用。进度保存在当前浏览器中。</small>
+</div>`;
+await writeRoute("/devops/", layout({title:"DevOps 学习看板",description:"DevOps 与 SRE 分层学习路线",route:"/devops/",active:"learning",lang:"zh-CN",body:`<h1>DevOps 学习看板</h1>${board}`,script:boardScript}));
 const homeBody = `
 <section class="lede">
   <p class="eyebrow">Undergraduate engineering notebook</p>
@@ -420,6 +430,8 @@ const homeBody = `
   </figure>
 </section>
 <section id="learning">
+  <div class="section-heading"><h2>DevOps &amp; SRE study board</h2><a href="${href("/devops/")}">Full interactive board →</a></div>
+  ${board}
   ${markdown.render(await readFile(path.join(ROOT, "content", "learning.md"), "utf8"))}
 </section>
 <section id="experience">
@@ -458,7 +470,7 @@ await writeRoute(
     route: "/",
     active: "home",
     body: homeBody,
-    script: MPCE_EMBED_SCRIPT_TAG,
+    script: MPCE_EMBED_SCRIPT_TAG + boardScript,
   }),
 );
 
@@ -728,6 +740,7 @@ await writeFile(
 
 const sitemapRoutes = [
   "/",
+  "/devops/",
   "/projects/",
   "/writing/",
   ...projects.map((project) => `/projects/${project.id}/`),

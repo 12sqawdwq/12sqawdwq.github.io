@@ -6,7 +6,7 @@ Live site: <https://ziyu.mnilab.cn/>
 
 ## Content model
 
-Edit `content/learning.md` to update the homepage infrastructure study guide (`/#learning`). It sits alongside MPCE and has its own primary navigation link.
+Edit `content/devops.json` for the five-layer DevOps study board and `content/learning.md` for its reading list. The homepage (`/#learning`) and standalone board (`/devops/`) share browser-local progress independently of MPCE.
 
 Public notebook entries live in `content/writing/`. Each Markdown file requires frontmatter for:
 
@@ -29,7 +29,7 @@ npm ci
 npm test
 ```
 
-Generated HTML is committed because GitHub Pages serves the repository root directly. The site uses no framework runtime, analytics, or remote font dependency. The only browser JavaScript is a short inline script on the homepage (`scripts/mpce-embed.mjs`) that sizes the embedded MPCE board iframe from same-origin `postMessage` height updates; `scripts/check.mjs` rejects any other `<script>` element.
+Generated HTML is committed because GitHub Pages serves the repository root directly. The only browser scripts are the homepage MPCE iframe sizer and `assets/devops.js` on pages containing the DevOps board. The site uses no framework runtime, analytics, or remote fonts.
 
 ## MPCE embed
 

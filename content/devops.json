@@ -1,0 +1,18 @@
+[
+  {"phase":"系统基础","label":"Systems","cards":[
+    ["linux","Linux 服务","进程 · 日志 · 权限",[],"定位一个启动失败的服务，从日志中找出原因并验证修复。","https://sadservers.com/scenarios","SadServers"],
+    ["network","网络与请求链路","DNS · TCP · HTTP",[],"画出一次 HTTPS 请求的路径，区分域名解析失败与服务响应超时。","https://roadmap.sh/devops","DevOps Roadmap"],
+    ["git","版本管理","分支 · 标签 · 回退",[],"为一次发布打标签，再用一个新提交撤销变更。","https://roadmap.sh/devops","DevOps Roadmap"]]},
+  {"phase":"构建与交付","label":"Delivery","cards":[
+    ["image","容器镜像","构建 · 端口 · 配置",["linux","network"],"把一个 HTTP 服务打包成镜像，从空环境启动并验证响应。","https://roadmap.sh/devops","DevOps Roadmap"],
+    ["pipeline","持续交付","测试 · 制品 · 回滚",["git","image"],"为镜像建立测试和发布流水线，验证失败的测试能够阻止发布。","https://roadmap.sh/devops","DevOps Roadmap"]]},
+  {"phase":"集群与观测","label":"Operations","cards":[
+    ["cluster","Kubernetes 集群","控制平面 · 节点",["network","image"],"跟踪一个 Pod 从提交到运行的过程，标出各个组件的职责。","https://github.com/kelseyhightower/kubernetes-the-hard-way","Kubernetes The Hard Way"],
+    ["deploy","工作负载发布","Deployment · Service",["cluster","pipeline"],"部署两个服务副本，滚动更新后检查可用性，再回滚。","https://jimmysong.io/zh/book/kubernetes-handbook/","Kubernetes Handbook"],
+    ["metrics","指标与告警","PromQL · 延迟 · 错误率",["network","linux"],"为测试服务记录请求数和错误数，编写错误率查询。","https://github.com/yunlzheng/prometheus-book","Prometheus Book"]]},
+  {"phase":"可靠性实践","label":"Reliability","cards":[
+    ["slo","服务目标","SLI · SLO · 错误预算",["metrics"],"把用户可见的成功率写成一个 SLO，并计算允许失败的请求数。","https://sre.google/books/","Google SRE Books"],
+    ["incident","故障响应与复盘","分诊 · 恢复 · 改进",["slo","deploy"],"选一个公开事故案例，写下发现、恢复和后续改进的时间线。","https://github.com/upgundecha/howtheysre","How They SRE"]]},
+  {"phase":"进阶分支","label":"AI infrastructure","cards":[
+    ["training","分布式训练","显存 · 通信 · 并行策略",["network","metrics"],"比较数据并行与张量并行，说明各自的通信成本与适用条件。","https://huggingface.co/spaces/nanotron/ultrascale-playbook","The Ultra-Scale Playbook"]]}
+]
