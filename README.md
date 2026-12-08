@@ -6,6 +6,8 @@ Live site: <https://ziyu.mnilab.cn/>
 
 ## Content model
 
+Edit `content/learning.md` to update the homepage infrastructure study guide (`/#learning`). It sits alongside MPCE and has its own primary navigation link.
+
 Public notebook entries live in `content/writing/`. Each Markdown file requires frontmatter for:
 
 - `title`, `description`, `date`;

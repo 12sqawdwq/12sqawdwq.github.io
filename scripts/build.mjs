@@ -314,6 +314,7 @@ function header(active) {
     ["Projects", "/projects/", "projects"],
     ["Writing", "/writing/", "writing"],
     ["MPCE", "/MPCE/", "mpce"],
+    ["Study guide", "/#learning", "learning"],
     ["CV", "/CV_Ziyu_Zhao_final.pdf", "cv"],
   ];
   return `<header class="site-header">
@@ -417,6 +418,9 @@ const homeBody = `
     <iframe id="${MPCE_FRAME_ID}" class="mpce-frame" src="${escapeHtml(href(mpce.embed.src))}" title="${escapeHtml(mpce.embed.title)}" loading="lazy"></iframe>
     <figcaption>${escapeHtml(mpce.note)}</figcaption>
   </figure>
+</section>
+<section id="learning">
+  ${markdown.render(await readFile(path.join(ROOT, "content", "learning.md"), "utf8"))}
 </section>
 <section id="experience">
   <div class="section-heading"><h2>Experience</h2><a href="${href("/CV_Ziyu_Zhao_final.pdf")}">Full CV (PDF) →</a></div>
