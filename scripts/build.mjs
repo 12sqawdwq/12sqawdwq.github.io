@@ -9,7 +9,7 @@ import anchor from "markdown-it-anchor";
 import footnote from "markdown-it-footnote";
 import YAML from "yaml";
 
-import { MPCE_EMBED_SCRIPT_TAG, MPCE_FRAME_ID } from "./mpce-embed.mjs";
+import { MPCE_EMBED_SCRIPT_TAG, MPCE_FRAME_ID, OPENSRE_FRAME_ID } from "./mpce-embed.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT_DIR = path.join(ROOT, "content", "writing");
@@ -34,6 +34,7 @@ const topicDefinitions = JSON.parse(
 const projects = JSON.parse(await readFile(path.join(ROOT, "content", "projects.json"), "utf8"));
 const experience = JSON.parse(await readFile(path.join(ROOT, "content", "experience.json"), "utf8"));
 const mpce = JSON.parse(await readFile(path.join(ROOT, "content", "mpce.json"), "utf8"));
+const opensre = JSON.parse(await readFile(path.join(ROOT, "content", "opensre.json"), "utf8"));
 const topicMap = new Map(topicDefinitions.map((topic) => [topic.name, topic]));
 const projectMap = new Map(projects.map((project) => [project.id, project]));
 
@@ -433,6 +434,17 @@ const homeBody = `
   <div class="section-heading"><h2>DevOps &amp; SRE study board</h2><a href="${href("/devops/")}">Full interactive board →</a></div>
   ${board}
   ${markdown.render(await readFile(path.join(ROOT, "content", "learning.md"), "utf8"))}
+  <div id="opensre" class="mpce">
+    <div class="section-heading"><h3>${escapeHtml(opensre.heading)}</h3><a href="${escapeHtml(opensre.repo)}">Repository →</a></div>
+    <p>${escapeHtml(opensre.summary)}</p>
+    <p class="mpce-links">${opensre.links
+      .map((link) => `<a href="${escapeHtml(href(link.route))}">${escapeHtml(link.label)} →</a>`)
+      .join("")}</p>
+    <figure class="wide-figure">
+      <iframe id="${OPENSRE_FRAME_ID}" class="mpce-frame" src="${escapeHtml(href(opensre.embed.src))}" title="${escapeHtml(opensre.embed.title)}" loading="lazy"></iframe>
+      <figcaption>${escapeHtml(opensre.note)}</figcaption>
+    </figure>
+  </div>
 </section>
 <section id="experience">
   <div class="section-heading"><h2>Experience</h2><a href="${href("/CV_Ziyu_Zhao_final.pdf")}">Full CV (PDF) →</a></div>

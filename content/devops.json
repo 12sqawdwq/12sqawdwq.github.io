@@ -12,7 +12,8 @@
     ["metrics","指标与告警","PromQL · 延迟 · 错误率",["network","linux"],"为测试服务记录请求数和错误数，编写错误率查询。","https://github.com/yunlzheng/prometheus-book","Prometheus Book"]]},
   {"phase":"可靠性实践","label":"Reliability","cards":[
     ["slo","服务目标","SLI · SLO · 错误预算",["metrics"],"把用户可见的成功率写成一个 SLO，并计算允许失败的请求数。","https://sre.google/books/","Google SRE Books"],
-    ["incident","故障响应与复盘","分诊 · 恢复 · 改进",["slo","deploy"],"选一个公开事故案例，写下发现、恢复和后续改进的时间线。","https://github.com/upgundecha/howtheysre","How They SRE"]]},
+    ["incident","故障响应与复盘","分诊 · 恢复 · 改进",["slo","deploy"],"选一个公开事故案例，写下发现、恢复和后续改进的时间线。","https://github.com/upgundecha/howtheysre","How They SRE"],
+    ["opensre","OpenSRE 源码精读","调查智能体 · 集成 · 实验",["metrics","incident"],"对照 OpenSRE 的源码学习告警、日志、指标和事件调查，完成四个实验并写一份复盘。","/opensre/","OpenSRE 学习笔记"]]},
   {"phase":"进阶分支","label":"AI infrastructure","cards":[
     ["training","分布式训练","显存 · 通信 · 并行策略",["network","metrics"],"比较数据并行与张量并行，说明各自的通信成本与适用条件。","https://huggingface.co/spaces/nanotron/ultrascale-playbook","The Ultra-Scale Playbook"]]}
 ]

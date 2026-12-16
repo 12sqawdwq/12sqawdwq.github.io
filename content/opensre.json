@@ -1,0 +1,24 @@
+{
+  "heading": "OpenSRE source-reading notes",
+  "summary": "A learning fork of Tracer-Cloud/opensre, an open-source agent that investigates CI failures and production incidents. I use its code as a textbook for SRE fundamentals: service objectives, logs, metrics and traces, Kubernetes and CI/CD, then the agent's own architecture and hands-on labs. Hover a card to see what it builds on; open it for the notes and source links.",
+  "note": "Labels are in Chinese. Reading progress is saved locally in your browser. Not affiliated with Tracer-Cloud.",
+  "repo": "https://github.com/12sqawdwq/opensre/tree/main/LEARNING",
+  "links": [
+    {
+      "label": "Full interactive board",
+      "route": "/opensre/"
+    },
+    {
+      "label": "Notes wiki",
+      "route": "/opensre/#/wiki/README.md"
+    },
+    {
+      "label": "25-node knowledge graph",
+      "route": "/opensre/#/graph"
+    }
+  ],
+  "embed": {
+    "src": "/opensre/#/embed",
+    "title": "OpenSRE learning board: 20 cards in five layers, from SRE concepts to hands-on labs"
+  }
+}
