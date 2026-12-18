@@ -1,5 +1,6 @@
 import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 import { katex } from "@mdit/plugin-katex";
@@ -331,6 +332,8 @@ function header(active) {
   </header>`;
 }
 
+const styleVersion = createHash("sha256").update(await readFile(path.join(ROOT, "assets", "site.css"))).digest("hex").slice(0, 8);
+
 function layout({ title, description, route, body, active, lang = "en", article = false, script = "" }) {
   return `<!doctype html>
 <html lang="${escapeHtml(lang)}">
@@ -344,7 +347,7 @@ function layout({ title, description, route, body, active, lang = "en", article 
   <meta property="og:type" content="${article ? "article" : "website"}">
   <link rel="canonical" href="${canonical(route)}">
   <link rel="alternate" type="application/rss+xml" title="Writing RSS" href="${href("/writing/rss.xml")}">
-  <link rel="stylesheet" href="${href("/assets/site.css")}">
+  <link rel="stylesheet" href="${href("/assets/site.css")}?v=${styleVersion}">
   <title>${escapeHtml(title)}</title>
 </head>
 <body>
@@ -496,7 +499,7 @@ const legacyRedirect = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="refresh" content="0; url=/">
   <link rel="canonical" href="${canonical("/")}">
-  <link rel="stylesheet" href="${href("/assets/site.css")}">
+  <link rel="stylesheet" href="${href("/assets/site.css")}?v=${styleVersion}">
   <title>Site moved — ${escapeHtml(site.name)}</title>
 </head>
 <body>
