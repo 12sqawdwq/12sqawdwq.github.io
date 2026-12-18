@@ -9,7 +9,6 @@ topics:
 status: working
 project: ANSYS_simulation_IOP
 featured: true
-source_url: https://github.com/12sqawdwq/ANSYS_simulation_IOP/blob/main/thickness_mesh_independence/DETAILED_REPORT.md
 ---
 
 ## Question
