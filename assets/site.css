@@ -491,3 +491,26 @@ footer{
     display:none
   }
 }
+
+.gh-board{margin-top:32px;padding:20px 24px;border:1px solid #414141;border-radius:14px;background:#151515;color:#fff}
+.gh-board[hidden]{display:none}
+.gh-board a{color:#fff;font-weight:600}
+.gh-board small,.gh-board p{color:#bbb}
+.gh-board p{margin:10px 0}
+.gh-board b{color:#fff;font-size:34px;margin-right:6px;font-variant-numeric:tabular-nums}
+.gh-board hr{border:0;border-top:1px solid #414141;margin:16px 0}
+.gh-board svg{display:block;width:100%;height:auto}
+.gh-year{overflow-x:auto}
+.gh-year svg{min-width:600px}
+.gh-board text{fill:#bbb;font:12px monospace}
+.gh-board .l0{fill:#303030}.gh-board .l1{fill:#666}.gh-board .l2{fill:#939393}.gh-board .l3{fill:#c5c5c5}.gh-board .l4{fill:#fff}
+.gh-recent path{stroke:#424242;stroke-dasharray:3 4;fill:none}
+.gh-recent polyline{stroke:#fff;stroke-width:2;fill:none}
+.gh-recent circle{fill:#fff;opacity:0}
+.gh-recent circle:hover{opacity:1}
+.gh-row,.gh-ranges,.gh-totals{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gh-ranges{justify-content:flex-end;gap:4px}
+.gh-ranges button{background:none;color:#fff;border:1px solid transparent;border-radius:4px;padding:3px 8px;cursor:pointer}
+.gh-ranges button[aria-pressed=true]{border-color:#bbb}
+.gh-board .gh-totals{justify-content:flex-start;gap:40px;margin-bottom:0}
+.gh-totals b{font-size:28px}

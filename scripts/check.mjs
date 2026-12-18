@@ -83,6 +83,7 @@ for (const [file, html] of htmlCache) {
   let checkedHtml = html;
   if (relative === "index.html") checkedHtml = checkedHtml.replace(MPCE_EMBED_SCRIPT_TAG, "");
   if (["index.html", "devops/index.html"].includes(relative)) checkedHtml = checkedHtml.replace(`<script defer src="${site.basePath}/assets/devops.js"></script>`, "");
+  if (relative === "index.html") checkedHtml = checkedHtml.replace(`<script defer src="${site.basePath}/assets/github.js"></script>`, "");
   if (/<script\b/i.test(checkedHtml)) {
     errors.push(`${relative}: script element is not allowed`);
   }

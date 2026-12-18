@@ -401,7 +401,9 @@ const board = `<div class="devboard" lang="zh-CN">
   <small class="dev-note">展开卡片可固定其依赖关系：蓝框为前置知识，橙框为后续应用。收起卡片即可清除高亮。进度保存在当前浏览器中。</small>
 </div>`;
 await writeRoute("/devops/", layout({title:"DevOps 学习看板",description:"DevOps 与 SRE 分层学习路线",route:"/devops/",active:"learning",lang:"zh-CN",body:`<h1>DevOps 学习看板</h1>${board}`,script:boardScript}));
+const githubScript = `<script defer src="${href("/assets/github.js")}"></script>`;
 const homeBody = `
+<div id="github-board" class="gh-board" data-source="${href("/assets/github.json")}" hidden></div>
 <section class="lede">
   <p class="eyebrow">Undergraduate engineering notebook</p>
   <h1>Projects, experiments, and questions I am trying to understand.</h1>
@@ -482,7 +484,7 @@ await writeRoute(
     route: "/",
     active: "home",
     body: homeBody,
-    script: MPCE_EMBED_SCRIPT_TAG + boardScript,
+    script: MPCE_EMBED_SCRIPT_TAG + boardScript + githubScript,
   }),
 );
 
