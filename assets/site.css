@@ -514,3 +514,7 @@ footer{
 .gh-ranges button[aria-pressed=true]{border-color:#bbb}
 .gh-board .gh-totals{justify-content:flex-start;gap:40px;margin-bottom:0}
 .gh-totals b{font-size:28px}
+
+/* Homepage previews of the three study boards follow the site's greyscale. The full boards keep their colour. */
+.mpce-frame,#learning .devboard{filter:grayscale(1)}
+@media(prefers-color-scheme:dark){.mpce-frame,#learning .devboard{filter:grayscale(1) invert(.92)}}
