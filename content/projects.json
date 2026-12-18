@@ -93,10 +93,11 @@
     ],
     "selected": true,
     "image": {
+      "video": "assets/projects/sky-atlas.mp4",
       "src": "assets/projects/sky-atlas-solar.jpg",
       "width": 1280,
       "height": 720,
-      "alt": "Sky Atlas showing the solar system with planet orbits against labelled stars"
+      "alt": "Sky Atlas travelling from the solar system out to the observable universe, then returning to tonight's sky and Sirius"
     }
   },
   {
@@ -105,7 +106,6 @@
     "group": "Engineering and scientific computing",
     "status": "research code",
     "summary": "Finite-element models of the eyelid and eyeball for a home-use transpalpebral tonometer. During my Shenzhen InnoX Academy internship, I wrote the ANSYS APDL models and scripts that supported the probe-control and calibration work behind three patent applications.",
-    "repo": "https://github.com/12sqawdwq/ANSYS_simulation_IOP",
     "selected": true,
     "links": [
       {

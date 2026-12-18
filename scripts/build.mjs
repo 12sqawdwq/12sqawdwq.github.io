@@ -294,10 +294,21 @@ function articleList(entries, { descriptions = true } = {}) {
     .join("")}</ol>`;
 }
 
+function projectSources(project) {
+  const sites = (project.links ?? []).filter((link) => /site/.test(link.label) && /^https?:/.test(link.url));
+  const links = [
+    ...(project.repo ? [["GitHub", project.repo, new URL(project.repo).pathname.slice(1)]] : []),
+    ...sites.map((link) => ["Website", link.url, new URL(link.url).host]),
+  ];
+  return links
+    .map(([source, url, target]) => `<a class="project-source" href="${escapeHtml(url)}" title="${escapeHtml(target)}" aria-label="${escapeHtml(`${project.name} on ${source === "GitHub" ? source : target}`)}">${source} ↗</a>`)
+    .join("");
+}
+
 function projectImage({ image }) {
   if (!image) return "";
   if (image.video) {
-    return `<video class="project-image" src="${escapeHtml(href(image.video))}" poster="${escapeHtml(href(image.src))}" width="${image.width}" height="${image.height}" aria-label="${escapeHtml(image.alt)}" controls muted loop playsinline preload="none"></video>`;
+    return `<video class="project-image" poster="${escapeHtml(href(image.src))}" width="${image.width}" height="${image.height}" aria-label="${escapeHtml(image.alt)}" controls autoplay muted loop playsinline><source media="(prefers-reduced-motion: no-preference)" src="${escapeHtml(href(image.video))}" type="video/mp4"></video>`;
   }
   const still = image.still
     ? `<source media="(prefers-reduced-motion: reduce)" srcset="${escapeHtml(href(image.still))}">`
@@ -430,7 +441,7 @@ const homeBody = `
   <div class="section-heading"><h2>Selected work</h2><a href="${href("/projects/")}">View all projects →</a></div>
   <ul class="project-index">${selectedProjects
     .map(
-      (project) => `<li><div><a class="project-name" href="${href(`/projects/${project.id}/`)}">${escapeHtml(project.name)}</a><span>${escapeHtml(project.status)}</span></div><p>${escapeHtml(project.summary)}</p>${projectImage(project)}${(project.links || []).filter((link) => /site/.test(link.label) && /^https?:/.test(link.url)).map((link) => `<a class="project-live" href="${escapeHtml(link.url)}">${escapeHtml(link.label)} ↗</a>`).join("")}</li>`,
+      (project) => `<li><div><a class="project-name" href="${href(`/projects/${project.id}/`)}">${escapeHtml(project.name)}</a><span>${escapeHtml(project.status)}</span>${projectSources(project)}</div><p>${escapeHtml(project.summary)}</p>${projectImage(project)}</li>`,
     )
     .join("")}</ul>
 </section>
@@ -558,7 +569,7 @@ const projectsBody = `<header class="page-heading"><p class="eyebrow">Index</p><
     (group) => `<section><h2>${escapeHtml(group)}</h2><ul class="project-index">${projects
       .filter((project) => project.group === group)
       .map(
-        (project) => `<li><div><a class="project-name" href="${href(`/projects/${project.id}/`)}">${escapeHtml(project.name)}</a><span>${escapeHtml(project.status)}</span></div><p>${escapeHtml(project.summary)}</p></li>`,
+        (project) => `<li><div><a class="project-name" href="${href(`/projects/${project.id}/`)}">${escapeHtml(project.name)}</a><span>${escapeHtml(project.status)}</span>${projectSources(project)}</div><p>${escapeHtml(project.summary)}</p></li>`,
       )
       .join("")}</ul></section>`,
   )
