@@ -14,9 +14,9 @@
     },
     {
       "org": "Final Year Project · XJTLU",
-      "role": "Multi-Channel Miniaturised Wireless Electrochemical Sensing Platform",
+      "role": "Wireless Multi-Channel Sweat-Sensing Acquisition Board",
       "period": "Sep 2026 – May 2027",
-      "summary": "Supervised by Dr Qifeng Lu (Associate Professor, School of CHIPS). A multi-channel, multi-protocol electrochemical acquisition platform for the sensors developed in Dr Lu's group, extending the open-source NanoStat design. Handles system design, firmware and host software; so far a redesigned board supports four-channel electrochemical acquisition and skin-impedance measurement, with web-based host software, and wearable integration is the next step."
+      "summary": "Supervised by Dr Qifeng Lu (Associate Professor, School of CHIPS). A wireless acquisition platform for the sensors developed in Dr Lu's group, starting from the open-source NanoStat design. Handles system design, firmware and host software. The integrated schematic and layout combine four electrochemical channels with a two-lead ECG front end and are now in design review; fabrication, firmware and interference measurements come next."
     },
     {
       "org": "Finkey · Shuangfu Technology (Suzhou)",
@@ -84,6 +84,32 @@
     {
       "text": "Z. Zhao et al., “ReFER: Learned Soft-Region Priors for Clinically Significant Prostate Cancer Detection and Diagnosis in Biparametric MRI,” IEEE BIBM 2026.",
       "note": "first author · accepted, to appear"
+    }
+  ],
+  "awards": [
+    {
+      "text": "Second Prize, National Medical Insurance Innovation Competition",
+      "note": "2026 · national · LanZhi home tonometry service"
+    },
+    {
+      "text": "Successful Participant, Mathematical Contest in Modeling (MCM)",
+      "note": "2026 · international"
+    },
+    {
+      "text": "University Academic Achievement Award, XJTLU",
+      "note": "2025/26 · university"
+    },
+    {
+      "text": "Excellent Award, China–U.S. Young Maker Competition",
+      "note": "2025 · national"
+    },
+    {
+      "text": "Third Prize, RoboMaster University Championship",
+      "note": "2024 · national"
+    },
+    {
+      "text": "First Prize, RoboMaster University Championship, Eastern Region",
+      "note": "2024 · regional"
     }
   ]
 }

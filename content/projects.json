@@ -16,6 +16,66 @@
         "label": "upstream LIF model (eonsystemspbc/fly-brain)",
         "url": "https://github.com/eonsystemspbc/fly-brain"
       }
+    ],
+    "image": {
+      "src": "assets/projects/flyhead-person.webp",
+      "still": "assets/projects/flyhead-person-still.webp",
+      "width": 800,
+      "height": 450,
+      "alt": "FlyHead website replay: a person walks up, the fly brain responds, and the robot backs away and turns"
+    }
+  },
+  {
+    "id": "ForgeSpec-Studio",
+    "name": "ForgeSpec Studio",
+    "group": "Engineering and scientific computing",
+    "status": "active project",
+    "summary": "An agentic development environment for mechanical design. Its harness takes a plain-language brief through decomposition, parameters, clarification, modelling and self-checks, and records where every dimension came from. Engineers review each revision in one workspace and export STEP models, drawings and a parts list.",
+    "repo": "https://github.com/12sqawdwq/ForgeSpec-Studio",
+    "selected": true,
+    "links": [
+      {
+        "label": "early prototype structure",
+        "url": "docs/html/forgespec-studio-app/"
+      }
+    ],
+    "image": {
+      "video": "assets/projects/forgespec-ade.mp4",
+      "src": "assets/projects/forgespec-ade-poster.webp",
+      "width": 1440,
+      "height": 900,
+      "alt": "ForgeSpec Studio in a dark workspace building a wheel hub bearing part by part, then assembling an inline-4 engine, a worm gear reducer and a machine tool spindle"
+    }
+  },
+  {
+    "id": "mini-cpu",
+    "name": "4-bit CPU, RTL to layout",
+    "group": "Circuits and device modelling",
+    "status": "active project",
+    "summary": "I am taking a 4-bit processor through the full chip design flow: instruction set, RTL, synthesis, place and route, layout verification and post-layout simulation. The aim is to connect computer architecture with physical design on one small core, then carry the same flow forward to RISC-V. The open-source synthesis and routing flow is in place and has routed a reference core in a 45 nm library.",
+    "selected": true
+  },
+  {
+    "id": "bsim4-rs",
+    "name": "bsim4-rs",
+    "group": "Circuits and device modelling",
+    "status": "small library",
+    "summary": "A Rust library that makes the device equations behind circuit simulators callable from Python. It computes how an NMOS transistor's threshold voltage shifts with body bias, channel length and drain voltage, using BSIM4. On the reference model card it matches ngspice with a mean error of 0.007% across 24 test points.",
+    "repo": "https://github.com/12sqawdwq/bsim4-rs",
+    "selected": true
+  },
+  {
+    "id": "sweat-sensing-daq",
+    "name": "Sweat-sensing acquisition board",
+    "group": "Circuits and device modelling",
+    "status": "final year project · design review",
+    "summary": "A wireless board designed to record sweat chemistry and heart signals at the same time for wearable health monitoring. It combines four electrochemical channels with a two-lead ECG front end around an ESP32, building on the open-source NanoStat potentiostat. The integrated schematic and layout are in design review, with fabrication, firmware and interference measurements next.",
+    "selected": true,
+    "links": [
+      {
+        "label": "NanoStat paper (Lee & Burke, 2022)",
+        "url": "https://doi.org/10.1016/j.electacta.2022.140481"
+      }
     ]
   },
   {
@@ -31,7 +91,13 @@
         "url": "https://sky.eunoia.top/"
       }
     ],
-    "selected": true
+    "selected": true,
+    "image": {
+      "src": "assets/projects/sky-atlas-solar.jpg",
+      "width": 1280,
+      "height": 720,
+      "alt": "Sky Atlas showing the solar system with planet orbits against labelled stars"
+    }
   },
   {
     "id": "ANSYS_simulation_IOP",
@@ -56,21 +122,6 @@
     "summary": "A terminal broker where an AI coding agent and its user watch or take over the same live shell. I wrote it in C11 over Windows ConPTY and POSIX PTY with authenticated local IPC, and added CI tests on Windows and Linux.",
     "repo": "https://github.com/12sqawdwq/code-with-pi",
     "selected": true
-  },
-  {
-    "id": "ForgeSpec-Studio",
-    "name": "ForgeSpec-Studio",
-    "group": "Engineering and scientific computing",
-    "status": "prototype",
-    "summary": "An AI-assisted CAD tool that turns a loose engineering brief into a reviewable assembly specification. I built it to generate deterministic CadQuery source from a standard-parts library and export STEP and STL with a browser preview.",
-    "repo": "https://github.com/12sqawdwq/ForgeSpec-Studio",
-    "selected": true,
-    "links": [
-      {
-        "label": "structure",
-        "url": "docs/html/forgespec-studio-app/"
-      }
-    ]
   },
   {
     "id": "ANSYS_skill",

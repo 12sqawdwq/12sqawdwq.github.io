@@ -18,7 +18,7 @@ Public notebook entries live in `content/writing/`. Each Markdown file requires 
 
 `source` may point to a repository-local public Markdown document. The generator incorporates that body without changing its legacy URL. Draft stubs live in `content-inbox/` and are never emitted. Private staging systems such as Notion do not drive publication directly; a candidate must pass manual evidence and privacy review before it moves into the public collection.
 
-Project pages and Project ↔ Writing links are generated from `content/projects.json`. Type, Topic, Series, RSS, sitemap, related-writing, and homepage indexes are computed rather than hand-maintained.
+Project pages and Project ↔ Writing links are generated from `content/projects.json`. `repo` is optional, so a project with a private repository can have a page without a link. `image` adds a picture to the homepage and project page; an animated `src` needs a `still` for readers who prefer reduced motion, and a `video` uses `src` as its poster and plays on click. The homepage experience, publications, awards and outreach lists come from `content/experience.json`. Type, Topic, Series, RSS, sitemap, related-writing, and homepage indexes are computed rather than hand-maintained.
 
 ## Build
 
