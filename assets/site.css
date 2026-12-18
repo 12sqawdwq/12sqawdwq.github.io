@@ -516,6 +516,17 @@ footer{
 
 .gh-board{margin-top:32px;padding:20px 24px;border:1px solid #414141;border-radius:14px;background:#151515;color:#fff}
 .gh-board[hidden]{display:none}
+.linkedin-card,.linkedin-card:visited{display:block;position:relative;overflow:hidden;margin:1.2rem 0 .8rem;border:1px solid #414141;border-radius:14px;background:#151515;color:#fff;text-decoration:none}
+.linkedin-cover{display:flex;justify-content:flex-end;height:72px;padding:14px 16px;background:linear-gradient(100deg,#262626,#3d3d3d 55%,#5c5c5c)}
+.linkedin-cover svg{width:34px;height:34px;fill:#fff}
+.linkedin-avatar{position:absolute;top:24px;left:20px;width:88px;height:88px;border:4px solid #151515;border-radius:50%}
+.linkedin-body{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.8rem 1.2rem;padding:48px 20px 18px}
+.linkedin-body strong,.linkedin-body span span,.linkedin-body small{display:block}
+.linkedin-body strong{font-size:1.2rem}
+.linkedin-body small{color:#bbb}
+.linkedin-action{padding:.35rem 1.1rem;border-radius:999px;background:#fff;color:#151515;font-weight:650}
+.linkedin-card:hover .linkedin-action,.linkedin-card:focus-visible .linkedin-action{background:#c5c5c5}
+.linkedin-card+.project-index{border-top:0}
 .gh-board a{color:#fff;font-weight:600}
 .gh-board small,.gh-board p{color:#bbb}
 .gh-board p{margin:10px 0}
