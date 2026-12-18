@@ -181,6 +181,12 @@ p{
   list-style:none;
   border-top:1px solid var(--line)
 }
+h2+.project-index,h2+.entry-list,.section-heading+.project-index,.section-heading+.entry-list{
+  border-top:0
+}
+h2:has(+.project-index),h2:has(+.entry-list){
+  margin-bottom:0
+}
 .project-index li{
   display:grid;
   grid-template-columns:minmax(180px,.9fr) minmax(0,2.2fr);

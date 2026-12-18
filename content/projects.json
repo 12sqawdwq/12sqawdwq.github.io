@@ -179,5 +179,19 @@
     "status": "small experiment",
     "summary": "A terminal renderer written in C that draws mathematical surfaces in perspective using ANSI colour.",
     "repo": "https://github.com/12sqawdwq/terminal-gauss-Mamma-viz"
+  },
+  {
+    "id": "tide-ark",
+    "name": "Tide Ark",
+    "group": "Embedded and small experiments",
+    "status": "playable game",
+    "summary": "A post-apocalyptic survival game for Rokid AI glasses, played with four inputs on a monochrome green display. Players drift on a raft, salvage supplies, build a shelter and take in survivors as the story unfolds. The game logic runs independently of the glasses, so it can also be tested and previewed in a browser.",
+    "repo": "https://github.com/12sqawdwq/tide-ark",
+    "image": {
+      "src": "assets/projects/tide-ark.webp",
+      "width": 960,
+      "height": 704,
+      "alt": "Tide Ark main screen on day 19: a raft shelter drawn in green lines beside the menu for salvage, building, residents and repairs"
+    }
   }
 ]

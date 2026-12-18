@@ -417,12 +417,12 @@ const board = `<div class="devboard" lang="zh-CN">
 await writeRoute("/devops/", layout({title:"DevOps 学习看板",description:"DevOps 与 SRE 分层学习路线",route:"/devops/",active:"learning",lang:"zh-CN",body:`<h1>DevOps 学习看板</h1>${board}`,script:boardScript}));
 const githubScript = `<script defer src="${href("/assets/github.js")}"></script>`;
 const homeBody = `
-<div id="github-board" class="gh-board" data-source="${href("/assets/github.json")}" hidden></div>
 <section class="lede">
   <p class="eyebrow">Undergraduate engineering notebook</p>
   <h1>Projects, experiments, and questions I am trying to understand.</h1>
   <p>${escapeHtml(site.intro)}</p>
 </section>
+<div id="github-board" class="gh-board" data-source="${href("/assets/github.json")}" hidden></div>
 <span id="engineering" aria-hidden="true"></span>
 <span id="embedded" aria-hidden="true"></span>
 <span id="research" aria-hidden="true"></span>
@@ -444,7 +444,9 @@ const homeBody = `
 </section>
 <section id="awards">
   <h2>Awards</h2>
-  ${publicationList(experience.awards)}
+  <ul class="project-index">${experience.awards
+    .map((award) => `<li><div><span>${escapeHtml(award.note)}</span></div><p>${escapeHtml(award.text)}</p></li>`)
+    .join("")}</ul>
 </section>
 <section id="outreach">
   <h2>Leadership and outreach</h2>
