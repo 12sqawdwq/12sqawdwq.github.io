@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 402" width="760" height="402" role="img" aria-label="Node 1 PCIe topology: GPUs 0 to 3 on CPU socket 0, GPUs 4 to 7 on socket 1" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><title>Node 1 PCIe topology: GPUs 0 to 3 on CPU socket 0, GPUs 4 to 7 on socket 1</title><rect width="760" height="402" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5b6168"/></marker></defs>
+<rect x="20" y="20" width="350" height="296" rx="5" fill="#fafaf8" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="36" y="45" font-size="13" font-weight="700" fill="#5b6168" text-anchor="start">NUMA node 0</text>
+<rect x="85" y="58" width="220" height="48" rx="5" fill="#fff" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="195" y="79" font-size="14.5" font-weight="700" fill="#1f2328" text-anchor="middle">CPU socket 0</text>
+<text x="195" y="97" font-size="12.5" font-weight="400" fill="#5b6168" text-anchor="middle">32 cores / 64 threads</text>
+<rect x="390" y="20" width="350" height="296" rx="5" fill="#fafaf8" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="406" y="45" font-size="13" font-weight="700" fill="#5b6168" text-anchor="start">NUMA node 1</text>
+<rect x="455" y="58" width="220" height="48" rx="5" fill="#fff" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="565" y="79" font-size="14.5" font-weight="700" fill="#1f2328" text-anchor="middle">CPU socket 1</text>
+<text x="565" y="97" font-size="12.5" font-weight="400" fill="#5b6168" text-anchor="middle">32 cores / 64 threads</text>
+<polyline points="305,82 455,82" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<text x="380" y="14" font-size="12" font-weight="400" fill="#5b6168" text-anchor="middle">socket link</text>
+<polyline points="195,106 195,128 145.0,128 145.0,160" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<rect x="34" y="160" width="222" height="36" rx="5" fill="#fff" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="145.0" y="183" font-size="12.5" font-weight="400" fill="#5b6168" text-anchor="middle">PCIe switch</text>
+<polyline points="71.0,196 71.0,224" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<rect x="40.0" y="224" width="62" height="72" rx="5" fill="#e9e9e6" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="71.0" y="256" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">GPU 0</text>
+<text x="71.0" y="276" font-size="12" font-weight="400" fill="#5b6168" text-anchor="middle">96 GB</text>
+<polyline points="145.0,196 145.0,224" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<rect x="114.0" y="224" width="62" height="72" rx="5" fill="#e9e9e6" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="145.0" y="256" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">GPU 1</text>
+<text x="145.0" y="276" font-size="12" font-weight="400" fill="#5b6168" text-anchor="middle">96 GB</text>
+<polyline points="219.0,196 219.0,224" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<rect x="188.0" y="224" width="62" height="72" rx="5" fill="#e9e9e6" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="219.0" y="256" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">GPU 2</text>
+<text x="219.0" y="276" font-size="12" font-weight="400" fill="#5b6168" text-anchor="middle">96 GB</text>
+<polyline points="195,106 195,128 314.0,128 314.0,160" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<polyline points="314.0,160 314.0,224" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<rect x="283.0" y="224" width="62" height="72" rx="5" fill="#dbe7f6" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="314.0" y="256" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">GPU 3</text>
+<text x="314.0" y="276" font-size="12" font-weight="400" fill="#5b6168" text-anchor="middle">96 GB</text>
+<polyline points="565,106 565,128 481.0,128 481.0,160" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<rect x="406" y="160" width="150" height="36" rx="5" fill="#fff" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="481.0" y="183" font-size="12.5" font-weight="400" fill="#5b6168" text-anchor="middle">PCIe switch</text>
+<polyline points="443.5,196 443.5,224" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<rect x="412.5" y="224" width="62" height="72" rx="5" fill="#dbe7f6" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="443.5" y="256" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">GPU 4</text>
+<text x="443.5" y="276" font-size="12" font-weight="400" fill="#5b6168" text-anchor="middle">96 GB</text>
+<polyline points="518.5,196 518.5,224" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<rect x="487.5" y="224" width="62" height="72" rx="5" fill="#dbe7f6" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="518.5" y="256" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">GPU 5</text>
+<text x="518.5" y="276" font-size="12" font-weight="400" fill="#5b6168" text-anchor="middle">96 GB</text>
+<polyline points="565,106 565,128 649.0,128 649.0,160" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<rect x="574" y="160" width="150" height="36" rx="5" fill="#fff" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="649.0" y="183" font-size="12.5" font-weight="400" fill="#5b6168" text-anchor="middle">PCIe switch</text>
+<polyline points="611.5,196 611.5,224" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<rect x="580.5" y="224" width="62" height="72" rx="5" fill="#dbe7f6" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="611.5" y="256" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">GPU 6</text>
+<text x="611.5" y="276" font-size="12" font-weight="400" fill="#5b6168" text-anchor="middle">96 GB</text>
+<polyline points="686.5,196 686.5,224" fill="none" stroke="#5b6168" stroke-width="1.5"/>
+<rect x="655.5" y="224" width="62" height="72" rx="5" fill="#dbe7f6" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="686.5" y="256" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">GPU 7</text>
+<text x="686.5" y="276" font-size="12" font-weight="400" fill="#5b6168" text-anchor="middle">96 GB</text>
+<rect x="190" y="342" width="22" height="16" rx="5" fill="#dbe7f6" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="222" y="355" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">Slurm pool</text>
+<rect x="330" y="342" width="22" height="16" rx="5" fill="#e9e9e6" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="362" y="355" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start">Fixed to a project, hidden from jobs</text>
+<text x="380" y="386" font-size="13" font-weight="400" fill="#5b6168" text-anchor="middle">Two-card jobs should land on 4–5 or 6–7; four-card jobs on 4–7.</text>
+</svg>

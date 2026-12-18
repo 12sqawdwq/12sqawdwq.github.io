@@ -5,6 +5,16 @@
 <description>Essays, build notes, research notes, and working technical notes.</description>
 <language>en</language>
 <item>
+  <title>Sharing two 8-GPU servers with Slurm</title>
+  <link>https://ziyu.mnilab.cn/writing/sharing-gpu-servers</link>
+  <guid isPermaLink="true">https://ziyu.mnilab.cn/writing/sharing-gpu-servers</guid>
+  <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+  <description>How one research group splits 16 RTX PRO 6000 cards between a queue and fixed projects, and the four configuration details that mattered most.</description>
+  <category>Build Note</category>
+  <category>HPC</category>
+  <category>Systems</category>
+</item>
+<item>
   <title>A fly connectome in a robot&#39;s control loop</title>
   <link>https://ziyu.mnilab.cn/writing/flyhead-connectome-control</link>
   <guid isPermaLink="true">https://ziyu.mnilab.cn/writing/flyhead-connectome-control</guid>

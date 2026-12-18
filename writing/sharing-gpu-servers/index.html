@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How one research group splits 16 RTX PRO 6000 cards between a queue and fixed projects, and the four configuration details that mattered most.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Sharing two 8-GPU servers with Slurm — Ziyu Zhao (Victor)">
+  <meta property="og:description" content="How one research group splits 16 RTX PRO 6000 cards between a queue and fixed projects, and the four configuration details that mattered most.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://ziyu.mnilab.cn/writing/sharing-gpu-servers">
+  <link rel="alternate" type="application/rss+xml" title="Writing RSS" href="/writing/rss.xml">
+  <link rel="stylesheet" href="/assets/site.css?v=d30c5468">
+  <title>Sharing two 8-GPU servers with Slurm — Ziyu Zhao (Victor)</title>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/">Ziyu Zhao (Victor)</a>
+      <nav aria-label="Primary navigation"><ul><li><a href="/">Home</a></li><li><a href="/projects/">Projects</a></li><li><a aria-current="page" href="/writing/">Writing</a></li><li><a href="/MPCE/">MPCE</a></li><li><a href="/#learning">Study guide</a></li><li><a href="/CV_Ziyu_Zhao_final.pdf">CV</a></li><li><a href="https://github.com/12sqawdwq">GitHub</a></li></ul></nav>
+    </div>
+  </header>
+  <main class="wrap article-wrap" id="content"><article>
+    <header class="article-heading">
+      <p class="eyebrow">Build Note</p>
+      <h1>Sharing two 8-GPU servers with Slurm</h1>
+      <p class="article-description">How one research group splits 16 RTX PRO 6000 cards between a queue and fixed projects, and the four configuration details that mattered most.</p>
+      <p class="entry-meta">Dec 18, 2026 · <a href="/writing/build-notes/">Build Note</a> · <a href="/writing/topics/hpc/">HPC</a>, <a href="/writing/topics/systems/">Systems</a></p>
+
+
+    </header>
+    <div class="prose"><p>I administer two GPU servers for a research group at XJTLU. Each has eight NVIDIA RTX PRO 6000 Blackwell cards with 96 GB of memory, two 32-core AMD EPYC 9335 CPUs and about 755 GB of RAM. Some projects need the same cards for months. Other people need one or two cards for a few days.</p>
+<p>We serve both needs by splitting the cards: <strong>five go through a Slurm queue and eleven are fixed to projects</strong>. The queue opened to users on 23 November 2026. This note covers the layout, the limits and the details that took the most work to get right.</p>
+<h2 id="five-cards-queue-eleven-stay-fixed" tabindex="-1">Five cards queue, eleven stay fixed</h2>
+<div class="table-scroll"><img src="/assets/writing/sharing-gpu-servers/overview.svg" width="760" height="478" style="min-width:640px" alt="Node 1 holds a five-card Slurm pool and three fixed cards. Node 2 holds eight fixed cards. Pool users log in to node 1 and submit jobs; monitoring reads both nodes."></div>
+<p>Node 1 is where pool users log in and run jobs. GPUs 3–7 form the pool. GPUs 0–2 belong to one project, whose members use them directly. Node 2 is reserved for dedicated projects.</p>
+<p>Every fixed card makes the pool smaller. With five cards left, one four-card job leaves a single card for everyone else, so a project needs a real case for its own cards.</p>
+<p>A pool user's login session cannot open a GPU. It is for editing code, submitting jobs and reading logs. A training run has to ask Slurm for a card, so the queue always reflects what is running.</p>
+<h2 id="limits-follow-the-person" tabindex="-1">Limits follow the person</h2>
+<p>Slurm attaches a quality-of-service level to each account, and that level sets the limits:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th style="text-align:right">Cards at once</th>
+<th style="text-align:right">Longest job</th>
+<th>Queue priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faculty</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">7 days</td>
+<td>higher</td>
+</tr>
+<tr>
+<td>Industry partner</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3 days</td>
+<td>lower</td>
+</tr>
+<tr>
+<td>Interactive session, any level</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4 hours</td>
+<td>scheduled first</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each card brings a share of 16 CPU threads and about 90 GB of RAM. Without that cap, a job could take every CPU core and leave idle GPUs that nobody can use.</p>
+<p>Within a level, people who have used fewer GPU-hours recently go first, and past usage loses half its weight every seven days. Running jobs are never interrupted. Backfill lets a short job use a gap ahead of a large one, which rewards realistic time limits. Anyone who needs four or five cards, or 14 days, asks for an exception with an end date.</p>
+<h2 id="four-details-that-mattered" tabindex="-1">Four details that mattered</h2>
+<h3 id="hidden-cards-have-to-be-declared" tabindex="-1">Hidden cards have to be declared</h3>
+<p>I first listed only the five pool cards in Slurm's configuration. In testing, a job that asked for one card could see four: its own and the three fixed ones. Slurm blocks access only to devices it knows about.</p>
+<p>The fix was to declare the fixed cards as a separate resource type that nobody may request:</p>
+<pre class="hljs"><code><span class="hljs-comment"># gres.conf (device numbers are examples)</span>
+<span class="hljs-attr">Name</span>=gpu      Type=rtxpro6000 File=/dev/nvidia7
+<span class="hljs-attr">Name</span>=fixedgpu File=/dev/nvidia4
+</code></pre>
+<p>Every level then sets <code>gres/fixedgpu=0</code>. Slurm now knows the fixed cards exist, and its cgroup device filter hides them from every job.</p>
+<h3 id="device-numbers-differ-from-nvidia-smi" tabindex="-1">Device numbers differ from <code>nvidia-smi</code></h3>
+<p>The card that <code>nvidia-smi</code> calls GPU 3 is <code>/dev/nvidia7</code> on this machine. The tool orders cards one way and the driver numbers device files another. Writing the obvious number into the configuration would have handed a project's card to the queue.</p>
+<p>I map each card through its PCI address and turn off automatic detection, which would add all eight cards to the pool. The mapping is checked again after a reboot.</p>
+<h3 id="pairs-of-cards-are-not-equal" tabindex="-1">Pairs of cards are not equal</h3>
+<div class="table-scroll"><img src="/assets/writing/sharing-gpu-servers/topology.svg" width="760" height="402" style="min-width:640px" alt="GPUs 0, 1 and 2 share a PCIe switch on CPU socket 0, with GPU 3 alone. On socket 1, GPUs 4 and 5 share one switch and GPUs 6 and 7 share another."></div>
+<p>These servers have no NVLink, so cards talk over PCIe. GPUs 4 and 5 share a switch, and so do 6 and 7. GPU 3 sits on the other CPU socket, and traffic to it crosses the link between sockets.</p>
+<p>Slurm's <code>Links</code> field normally counts NVLink connections. I use it to describe PCIe distance instead: 2 for the same switch, 1 for the same socket, 0 across sockets. The scheduler can then prefer 4–5 or 6–7 for a two-card job. A five-card job always crosses sockets, so each card may run a little slower than in a four-card job.</p>
+<h3 id="default-memory-must-match-the-limits" tabindex="-1">Default memory must match the limits</h3>
+<p>People often leave out <code>--mem</code>. I first set a default per GPU, but Slurm did not apply it when checking the submission. It assumed the whole node's memory, and a one-card interactive job was rejected for exceeding its 90 GB cap.</p>
+<p>Setting the default per CPU thread fixed it: 16 threads at 5,625 MB each gives 90,000 MB per card.</p>
+<h2 id="memory-can-take-down-a-whole-server" tabindex="-1">Memory can take down a whole server</h2>
+<p>Fixed cards need limits too. In October, before node 2 had its memory upgrade, a model server there started six workers that together filled about 208 GB of shared memory. The machine had 251 GB. It stopped responding twice that day, once for about an hour and a half, without ever rebooting.</p>
+<p>GPU isolation could not help, because the GPUs were fine. Node 2 now has a cap on the memory all user sessions can take together, reserved memory for each project and protection for system services such as SSH. Pool jobs have a stricter rule: one that exceeds its memory request is stopped without affecting its neighbours.</p>
+<h2 id="every-change-has-a-check-and-a-way-back" tabindex="-1">Every change has a check and a way back</h2>
+<p>Other people's work is running on these machines, so a change follows the same steps each time: check the current state, apply the change by script, verify the result and keep a way back.</p>
+<p>A temporary reservation shows why. This month one pool card was set aside for a short project:</p>
+<ol>
+<li>Stop the node from accepting new jobs and let the running ones finish.</li>
+<li>Move the card from the <code>gpu</code> type to <code>fixedgpu</code>, so the pool drops from five cards to four.</li>
+<li>Create a time-limited account that can use only that card.</li>
+<li>Verify both sides, then let the queue resume.</li>
+</ol>
+<p>The account closes itself when the reservation ends. The card does not return by itself: an administrator still runs the restore step once the node is idle.</p>
+<h2 id="what-comes-next" tabindex="-1">What comes next</h2>
+<ul>
+<li><strong>Containers in jobs.</strong> The plan uses Pyxis and Enroot, so people can bring a Docker image without access to the Docker service. The design and scripts are ready, and deployment is next.</li>
+<li><strong>Automatic return of reserved cards.</strong> The restore step should run at the first idle moment after a reservation expires.</li>
+<li><strong>Adjusting the split.</strong> Five and eleven was a decision made before anyone had used the queue. A few months of waiting times will show whether it is right.</li>
+</ul>
+</div>
+
+  </article>
+  <section class="related"><h2>Related writing</h2><ol class="entry-list"><li>
+        <a class="entry-title" href="/writing/flyhead-connectome-control/">A fly connectome in a robot&#39;s control loop</a>
+        <div class="entry-meta">Nov 15, 2026 · <a href="/writing/build-notes/">Build Note</a> · Working</div>
+
+      </li><li>
+        <a class="entry-title" href="/writing/jetbrains-network-validation/">Separating DNS failure from slow CDN delivery</a>
+        <div class="entry-meta">Apr 29, 2026 · updated Aug 11, 2026 · <a href="/writing/notes/">Note</a></div>
+
+      </li><li>
+        <a class="entry-title" href="/writing/harmonyos-integration-boundaries/">What the HarmonyOS prototype could and could not verify</a>
+        <div class="entry-meta">Aug 4, 2026 · updated Aug 11, 2026 · <a href="/writing/build-notes/">Build Note</a></div>
+
+      </li><li>
+        <a class="entry-title" href="/writing/persistent-terminal-limitations/">Known limits of a shared persistent terminal</a>
+        <div class="entry-meta">Aug 6, 2026 · <a href="/writing/notes/">Note</a></div>
+
+      </li></ol></section></main>
+  <footer><div class="wrap">Static HTML generated from frontmatter and Markdown · no client-side framework · no analytics</div></footer>
+</body>
+</html>

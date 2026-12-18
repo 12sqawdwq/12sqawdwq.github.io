@@ -234,6 +234,22 @@
     "url": "/writing/persistent-terminal-validation/"
   },
   {
+    "title": "Sharing two 8-GPU servers with Slurm",
+    "description": "How one research group splits 16 RTX PRO 6000 cards between a queue and fixed projects, and the four configuration details that mattered most.",
+    "date": "2026-12-18",
+    "updated": null,
+    "type": "Build Note",
+    "topics": [
+      "HPC",
+      "Systems"
+    ],
+    "status": "published",
+    "project": null,
+    "series": null,
+    "featured": false,
+    "url": "/writing/sharing-gpu-servers/"
+  },
+  {
     "title": "From one star to the cosmic horizon in a browser",
     "description": "Two problems from building Sky Atlas: an API that quietly dropped the brightest stars, and a three.js scene that spans about 16 orders of magnitude of scale.",
     "date": "2026-11-15",

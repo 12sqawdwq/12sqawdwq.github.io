@@ -23,6 +23,10 @@
   </header>
   <main class="wrap" id="content"><header class="page-heading"><p class="eyebrow">Technical notebook</p><h1>Writing</h1><p>Notes, experiments, and longer writing around systems, engineering software, simulation, and things I am currently trying to understand.</p></header>
 <section><h2>Recent</h2><ol class="entry-list"><li>
+        <a class="entry-title" href="/writing/sharing-gpu-servers/">Sharing two 8-GPU servers with Slurm</a>
+        <div class="entry-meta">Dec 18, 2026 · <a href="/writing/build-notes/">Build Note</a></div>
+        <p>How one research group splits 16 RTX PRO 6000 cards between a queue and fixed projects, and the four configuration details that mattered most.</p>
+      </li><li>
         <a class="entry-title" href="/writing/flyhead-connectome-control/">A fly connectome in a robot&#39;s control loop</a>
         <div class="entry-meta">Nov 15, 2026 · <a href="/writing/build-notes/">Build Note</a> · Working</div>
         <p>Running the full FlyWire v783 LIF model inside 100 ms control windows on a wheel-legged robot: the sensing path, a 4.85× faster propagation step, and a safety envelope that may only reduce commands.</p>
@@ -46,10 +50,6 @@
         <a class="entry-title" href="/writing/jetbrains-network-validation/">Separating DNS failure from slow CDN delivery</a>
         <div class="entry-meta">Apr 29, 2026 · updated Aug 11, 2026 · <a href="/writing/notes/">Note</a></div>
         <p>A redacted remote-development download investigation that isolates resolver, redirect, edge-selection, and throughput stages.</p>
-      </li><li>
-        <a class="entry-title" href="/writing/coughkd-measured-baseline/">Separating measured cough-model runs from the experiment plan</a>
-        <div class="entry-meta">Apr 27, 2026 · updated Aug 11, 2026 · <a href="/writing/research-notes/">Research Note</a> · Working</div>
-        <p>A subject-disjoint Coswara pipeline, compact teacher–student baselines, and the evidence boundary before any clinical or SOTA claim.</p>
       </li></ol></section>
 <section><h2>Featured</h2><ol class="entry-list"><li>
         <a class="entry-title" href="/writing/ansys-result-state-gates/">A result object is not an evaluated result</a>
@@ -73,6 +73,10 @@
         <p>How a native broker owns one PTY or ConPTY while an agent and a human share observation and controlled input.</p>
       </li></ol></section>
 <section><h2>Research / Build Notes</h2><ol class="entry-list"><li>
+        <a class="entry-title" href="/writing/sharing-gpu-servers/">Sharing two 8-GPU servers with Slurm</a>
+        <div class="entry-meta">Dec 18, 2026 · <a href="/writing/build-notes/">Build Note</a></div>
+
+      </li><li>
         <a class="entry-title" href="/writing/flyhead-connectome-control/">A fly connectome in a robot&#39;s control loop</a>
         <div class="entry-meta">Nov 15, 2026 · <a href="/writing/build-notes/">Build Note</a> · Working</div>
 
@@ -92,15 +96,15 @@
         <a class="entry-title" href="/writing/coughkd-measured-baseline/">Separating measured cough-model runs from the experiment plan</a>
         <div class="entry-meta">Apr 27, 2026 · updated Aug 11, 2026 · <a href="/writing/research-notes/">Research Note</a> · Working</div>
 
-      </li><li>
-        <a class="entry-title" href="/writing/harmonyos-integration-boundaries/">What the HarmonyOS prototype could and could not verify</a>
-        <div class="entry-meta">Aug 4, 2026 · updated Aug 11, 2026 · <a href="/writing/build-notes/">Build Note</a></div>
-
       </li></ol></section>
-<section><h2>Browse by type</h2><ul class="archive-links"><li><a href="/writing/essays/">Essay</a><span>0</span></li><li><a href="/writing/build-notes/">Build Note</a><span>10</span></li><li><a href="/writing/research-notes/">Research Note</a><span>3</span></li><li><a href="/writing/notes/">Note</a><span>4</span></li></ul></section>
-<section><h2>Topics</h2><ul class="archive-links"><li><a href="/writing/topics/systems/">Systems</a><span>5</span></li><li><a href="/writing/topics/developer-tools/">Developer Tools</a><span>7</span></li><li><a href="/writing/topics/ai-agents/">AI Agents</a><span>8</span></li><li><a href="/writing/topics/engineering-software/">Engineering Software</a><span>4</span></li><li><a href="/writing/topics/cae/">CAE</a><span>5</span></li><li><a href="/writing/topics/scientific-computing/">Scientific Computing</a><span>5</span></li><li><a href="/writing/topics/hpc/">HPC</a><span>1</span></li><li><a href="/writing/topics/embedded/">Embedded</a><span>4</span></li><li><a href="/writing/topics/medical-ai/">Medical AI</a><span>1</span></li><li><a href="/writing/topics/cad/">CAD</a><span>1</span></li><li><a href="/writing/topics/robotics/">Robotics</a><span>2</span></li></ul></section>
+<section><h2>Browse by type</h2><ul class="archive-links"><li><a href="/writing/essays/">Essay</a><span>0</span></li><li><a href="/writing/build-notes/">Build Note</a><span>11</span></li><li><a href="/writing/research-notes/">Research Note</a><span>3</span></li><li><a href="/writing/notes/">Note</a><span>4</span></li></ul></section>
+<section><h2>Topics</h2><ul class="archive-links"><li><a href="/writing/topics/systems/">Systems</a><span>6</span></li><li><a href="/writing/topics/developer-tools/">Developer Tools</a><span>7</span></li><li><a href="/writing/topics/ai-agents/">AI Agents</a><span>8</span></li><li><a href="/writing/topics/engineering-software/">Engineering Software</a><span>4</span></li><li><a href="/writing/topics/cae/">CAE</a><span>5</span></li><li><a href="/writing/topics/scientific-computing/">Scientific Computing</a><span>5</span></li><li><a href="/writing/topics/hpc/">HPC</a><span>2</span></li><li><a href="/writing/topics/embedded/">Embedded</a><span>4</span></li><li><a href="/writing/topics/medical-ai/">Medical AI</a><span>1</span></li><li><a href="/writing/topics/cad/">CAD</a><span>1</span></li><li><a href="/writing/topics/robotics/">Robotics</a><span>2</span></li></ul></section>
 <section><h2>Series</h2><ul class="archive-links"><li><a href="/writing/series/validating-mechanical-automation/">Validating Mechanical automation</a><span>3</span></li><li><a href="/writing/series/building-code-with-pi/">Building code-with-pi</a><span>3</span></li></ul></section>
 <section><h2>All writing</h2><h3>Essay</h3><p class="quiet">No public entries yet.</p><h3>Build Note</h3><ol class="entry-list"><li>
+        <a class="entry-title" href="/writing/sharing-gpu-servers/">Sharing two 8-GPU servers with Slurm</a>
+        <div class="entry-meta">Dec 18, 2026 · <a href="/writing/build-notes/">Build Note</a></div>
+
+      </li><li>
         <a class="entry-title" href="/writing/flyhead-connectome-control/">A fly connectome in a robot&#39;s control loop</a>
         <div class="entry-meta">Nov 15, 2026 · <a href="/writing/build-notes/">Build Note</a> · Working</div>
 
