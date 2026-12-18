@@ -53,7 +53,14 @@
     "group": "Circuits and device modelling",
     "status": "active project",
     "summary": "I am taking a 4-bit processor through the full chip design flow: instruction set, RTL, synthesis, place and route, layout verification and post-layout simulation. The aim is to connect computer architecture with physical design on one small core, then carry the same flow forward to RISC-V. The open-source synthesis and routing flow is in place and has routed a reference core in a 45 nm library.",
-    "selected": true
+    "selected": true,
+    "image": {
+      "video": "assets/projects/mini-cpu.mp4",
+      "src": "assets/projects/mini-cpu-poster.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Layout of a 4-bit reference processor in layer colours on black: standard cells, signal wiring and the power grid appear in turn, then the view zooms in to individual transistors"
+    }
   },
   {
     "id": "bsim4-rs",
@@ -62,7 +69,14 @@
     "status": "small library",
     "summary": "A Rust library that makes the device equations behind circuit simulators callable from Python. It computes how an NMOS transistor's threshold voltage shifts with body bias, channel length and drain voltage, using BSIM4. On the reference model card it matches ngspice with a mean error of 0.007% across 24 test points.",
     "repo": "https://github.com/12sqawdwq/bsim4-rs",
-    "selected": true
+    "selected": true,
+    "image": {
+      "video": "assets/projects/bsim4-rs.mp4",
+      "src": "assets/projects/bsim4-rs-poster.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Threshold voltage falling as the transistor channel gets shorter and the drain voltage rises, with bsim4-rs curves passing through ngspice reference points"
+    }
   },
   {
     "id": "sweat-sensing-daq",
@@ -76,7 +90,14 @@
         "label": "NanoStat paper (Lee & Burke, 2022)",
         "url": "https://doi.org/10.1016/j.electacta.2022.140481"
       }
-    ]
+    ],
+    "image": {
+      "video": "assets/projects/sweat-board.mp4",
+      "src": "assets/projects/sweat-board-poster.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "The sweat-sensing board layout separating into its four copper layers and closing again"
+    }
   },
   {
     "id": "sky_monitor_api",
@@ -112,7 +133,14 @@
         "label": "call graph",
         "url": "docs/html/eye-pressure-callgraph/"
       }
-    ]
+    ],
+    "image": {
+      "video": "assets/projects/ansys-iop.mp4",
+      "src": "assets/projects/ansys-iop-poster.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Finite-element simulation of a probe pressing through the eyelid onto the cornea, with stress rising under the contact and probe force climbing with indentation"
+    }
   },
   {
     "id": "code-with-pi",
