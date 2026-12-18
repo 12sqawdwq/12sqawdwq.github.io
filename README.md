@@ -29,7 +29,7 @@ npm ci
 npm test
 ```
 
-Generated HTML is committed because GitHub Pages serves the repository root directly. The only browser scripts are the homepage MPCE iframe sizer and `assets/devops.js` on pages containing the DevOps board. The site uses no framework runtime, analytics, or remote fonts.
+Generated HTML is committed because GitHub Pages serves the repository root directly. The only browser scripts are the homepage MPCE iframe sizer and `assets/devops.js` on pages containing the DevOps board. The site uses no framework runtime, analytics, or remote fonts. Text uses JetBrains Mono, served from `assets/fonts/`; the GitHub card, LinkedIn card and study boards keep the system font.
 
 ## MPCE embed
 

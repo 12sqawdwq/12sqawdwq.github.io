@@ -1,4 +1,20 @@
+@font-face{
+  font-family:"JetBrains Mono";
+  font-style:normal;
+  font-weight:100 800;
+  font-display:swap;
+  src:url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2")
+}
+@font-face{
+  font-family:"JetBrains Mono";
+  font-style:italic;
+  font-weight:100 800;
+  font-display:swap;
+  src:url("fonts/jetbrains-mono-latin-wght-italic.woff2") format("woff2")
+}
 :root {
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ui:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --page:#f7f7f4;
   --paper:#fff;
   --text:#202124;
@@ -38,7 +54,7 @@ body{
   margin:0;
   color:var(--text);
   background:var(--page);
-  font:16px/1.62 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+  font:15px/1.65 var(--mono)
 }
 a{
   color:var(--link);
@@ -143,7 +159,7 @@ p{
 .eyebrow{
   margin:0;
   color:var(--muted);
-  font:700 .76rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  font:700 .76rem/1.4 var(--mono);
   letter-spacing:.07em;
   text-transform:uppercase
 }
@@ -155,7 +171,7 @@ p{
   padding:1.2rem 0 .5rem
 }
 .lede h1{
-  font-size:clamp(1.9rem,4vw,2.5rem)
+  font-size:clamp(1.9rem,4vw,2.3rem)
 }
 .lede>p:not(.eyebrow),.page-heading>p:not(.eyebrow),.article-description{
   font-size:1.06rem
@@ -207,7 +223,7 @@ h2:has(+.project-index),h2:has(+.entry-list){
   display:block;
   margin-top:.18rem;
   color:var(--muted);
-  font:.73rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  font:.73rem/1.4 var(--mono);
   text-transform:uppercase
 }
 .entry-list li{
@@ -276,7 +292,7 @@ h2:has(+.project-index),h2:has(+.entry-list){
   margin:.45rem 0
 }
 .prose pre,.prose code{
-  font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace
+  font-family:var(--mono)
 }
 .prose :not(pre)>code{
   padding:.1em .28em;
@@ -514,6 +530,7 @@ footer{
   }
 }
 
+.gh-board,.linkedin-card{font:16px/1.62 var(--ui)}
 .gh-board{margin-top:32px;padding:20px 24px;border:1px solid #414141;border-radius:14px;background:#151515;color:#fff}
 .gh-board[hidden]{display:none}
 .linkedin-card,.linkedin-card:visited{display:block;position:relative;overflow:hidden;margin:1.2rem 0 .8rem;border:1px solid #414141;border-radius:14px;background:#151515;color:#fff;text-decoration:none}
