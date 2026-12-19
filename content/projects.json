@@ -18,10 +18,10 @@
       }
     ],
     "image": {
-      "src": "assets/projects/flyhead-person.webp",
-      "still": "assets/projects/flyhead-person-still.webp",
-      "width": 800,
-      "height": 450,
+      "video": "assets/projects/flyhead-person.mp4",
+      "src": "assets/projects/flyhead-person-poster.webp",
+      "width": 1280,
+      "height": 720,
       "alt": "FlyHead website replay: a person walks up, the fly brain responds, and the robot backs away and turns"
     }
   },

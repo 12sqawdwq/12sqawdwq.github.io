@@ -310,10 +310,7 @@ function projectImage({ image }) {
   if (image.video) {
     return `<video class="project-image" poster="${escapeHtml(href(image.src))}" width="${image.width}" height="${image.height}" aria-label="${escapeHtml(image.alt)}" controls autoplay muted loop playsinline loading="lazy"><source media="(prefers-reduced-motion: no-preference)" src="${escapeHtml(href(image.video))}" type="video/mp4"></video>`;
   }
-  const still = image.still
-    ? `<source media="(prefers-reduced-motion: reduce)" srcset="${escapeHtml(href(image.still))}">`
-    : "";
-  return `<picture class="project-image">${still}<img src="${escapeHtml(href(image.src))}" width="${image.width}" height="${image.height}" alt="${escapeHtml(image.alt)}" loading="lazy"></picture>`;
+  return `<picture class="project-image"><img src="${escapeHtml(href(image.src))}" width="${image.width}" height="${image.height}" alt="${escapeHtml(image.alt)}" loading="lazy"></picture>`;
 }
 
 function roleList(entries) {
