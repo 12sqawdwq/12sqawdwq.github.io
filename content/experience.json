@@ -4,61 +4,61 @@
       "org": "LanZhi Medical · Shenzhen InnoX Academy",
       "role": "Embedded & Algorithm Development Intern",
       "period": "Jul 2025 – present",
-      "summary": "A home-use transpalpebral tonometer for monitoring glaucoma-related eye pressure. Built the Bluetooth link, closed-loop motor control, signal filtering and calibration, and finite-element simulations of the eyelid and eyeball. Outputs include embedded modules for the device, a simulation workflow and 3 invention patent applications; the project won Second Prize at the National Medical Insurance Innovation Competition."
+      "summary": "A home-use tonometer that measures eye pressure through the closed eyelid. Built the motor control, Bluetooth link, signal processing and finite-element models; outputs include 3 invention patent applications."
     },
     {
       "org": "XJTLU Academy of Artificial Intelligence · University of Liverpool",
       "role": "Research Assistant",
       "period": "2024 – present",
-      "summary": "Deep learning for detecting clinically significant prostate cancer in MRI, with Assoc. Prof. Hong-Seng Gan. Designed the ReFER and PAD-Former models, ran benchmark studies on a Slurm cluster, and handles day-to-day administration of the group's GPU platforms (an NVIDIA A800 cluster and two 8-GPU RTX PRO 6000 Blackwell servers): user accounts, container environments and job scheduling. Produced first-author papers at IEEE BIBM 2025 and 2026, a read-only audit of the two RTX PRO 6000 servers, and a written proposal for unified Slurm scheduling."
+      "summary": "Deep learning for detecting prostate cancer in MRI, with Assoc. Prof. Hong-Seng Gan. Designed the ReFER and PAD-Former models (first-author papers at IEEE BIBM 2025 and 2026) and runs the group's GPU servers."
     },
     {
       "org": "Final Year Project · XJTLU",
       "role": "Wireless Multi-Channel Sweat-Sensing Acquisition Board",
       "period": "Sep 2026 – May 2027",
-      "summary": "Supervised by Dr Qifeng Lu (Associate Professor, School of CHIPS). A wireless acquisition platform for the sensors developed in Dr Lu's group, starting from the open-source NanoStat design. Handles system design, firmware and host software. The integrated schematic and layout combine four electrochemical channels with a two-lead ECG front end and are now in design review; fabrication, firmware and interference measurements come next."
+      "summary": "A wireless board designed to record sweat chemistry and ECG together, supervised by Dr Qifeng Lu. Handles system design, firmware and host software; the board is in design review."
     },
     {
       "org": "Finkey · Shuangfu Technology (Suzhou)",
       "role": "Co-founder & Embedded Software Lead",
       "period": "Aug 2025 – present",
-      "summary": "An open-source hardware security key for OTP and FIDO2 authentication, building on Google OpenSK and incubated at XJTLU's entrepreneurship hub. Co-founded the company and leads embedded software development in Rust on Tock OS. Shipped 100+ units in small batches."
+      "summary": "An open-source hardware security key for FIDO2 and one-time passwords. Co-founded the company and leads firmware in Rust on Tock OS; shipped 100+ units."
     },
     {
       "org": "ByteDance · Volcano Engine",
       "role": "Technical Operations Intern",
       "period": "Dec 2025 – May 2026",
-      "summary": "Evaluation of large models and AI-coding products at Volcano Engine. Benchmarked large models on reasoning, coding, tool use and instruction following, and analysed LLM-agent products and AI-coding workflows. Delivered evaluation reports and triaged community issues for product and engineering teams."
+      "summary": "Benchmarked large models on reasoning, coding and tool use, and reported on LLM-agent and AI-coding products to the product and engineering teams."
     },
     {
       "org": "Z.ai (Zhipu AI)",
       "role": "Campus Ambassador",
       "period": "Aug 2025 – Apr 2026",
-      "summary": "Zhipu AI's campus programme at XJTLU. Gave technical talks on LLM inference infrastructure (vLLM, SGLang) and set up a Dify campus partnership. Hosted a Dify-based agent hackathon for students."
+      "summary": "Gave talks on LLM inference infrastructure (vLLM, SGLang), set up a Dify campus partnership and hosted an agent hackathon."
     },
     {
       "org": "DeepBlue Technology (Shanghai)",
       "role": "Embedded Software Engineer Intern",
       "period": "Apr 2024 – Jun 2025",
-      "summary": "A wheeled-biped robot. Developed gait control and motor-control interfaces in a master–slave design, using a Raspberry Pi 5 for planning, SLAM and obstacle avoidance. Gave public technical talks on the company's AI and robotics products."
+      "summary": "Developed gait control and motor-control interfaces for a wheeled-biped robot, with a Raspberry Pi 5 handling planning and SLAM."
     },
     {
       "org": "Fudan University · Intelligent Perception & Autonomous Systems Lab",
       "role": "Research Intern",
       "period": "Jun 2024 – Aug 2024",
-      "summary": "An autonomous research vehicle on ROS 2. Built LiDAR perception, SLAM localisation, path planning and motion control on a Jetson NX and integrated them into one ROS 2 navigation pipeline."
+      "summary": "Built LiDAR perception, SLAM, path planning and motion control for an autonomous vehicle running ROS 2 on a Jetson NX."
     },
     {
       "org": "East China Normal University · Intelligent Ultrasound Research Center",
       "role": "Research Intern",
       "period": "Nov 2023 – May 2024",
-      "summary": "Biomedical electronics for electrical stimulation and sitting-posture monitoring. Core developer of a multi-channel electrical-stimulation system (firmware, wireless links, Flutter control app, bio-impedance closed-loop output) and of a pressure-array cushion that recognises sitting posture."
+      "summary": "Core developer of a multi-channel electrical-stimulation system and a pressure-sensing cushion that recognises sitting posture."
     },
     {
       "org": "Sanyi 3D Technology (Qingdao)",
       "role": "Embedded Full-Stack Engineer Intern",
       "period": "Jan 2024 – Feb 2024",
-      "summary": "Large-format FDM 3D printers. Designed and assembled printers, simulated delta kinematics in SolidWorks, and configured Marlin firmware for motor and sensor control."
+      "summary": "Assembled large-format 3D printers, simulated delta kinematics in SolidWorks and configured Marlin firmware."
     }
   ],
   "outreach": [

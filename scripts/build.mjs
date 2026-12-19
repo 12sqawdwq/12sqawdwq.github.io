@@ -439,7 +439,7 @@ const homeBody = `
 <span id="research" aria-hidden="true"></span>
 <section id="projects">
   <div class="section-heading"><h2>Selected work</h2><a href="${href("/projects/")}">View all projects →</a></div>
-  <ul class="project-index">${selectedProjects
+  <ul class="project-index project-grid">${selectedProjects
     .map(
       (project) => `<li><div><a class="project-name" href="${href(`/projects/${project.id}/`)}">${escapeHtml(project.name)}</a><span>${escapeHtml(project.status)}</span>${projectSources(project)}</div><p>${escapeHtml(project.summary)}</p>${projectImage(project)}</li>`,
     )
@@ -594,7 +594,7 @@ for (const project of projects) {
     })
     .join(" · ");
   const body = `<header class="page-heading"><p class="eyebrow">${escapeHtml(project.status)}</p><h1>${escapeHtml(project.name)}</h1><p>${escapeHtml(project.summary)}</p>${projectLinks ? `<p>${projectLinks}</p>` : ""}</header>${projectImage(project)}
-  <section><h2>Writing about this project</h2>${articleList(writing)}</section>`;
+  ${writing.length ? `<section><h2>Writing about this project</h2>${articleList(writing)}</section>` : ""}`;
   await writeRoute(
     `/projects/${project.id}/`,
     layout({
