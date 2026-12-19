@@ -17,6 +17,22 @@
     "url": "/writing/ansys-result-state-gates/"
   },
   {
+    "title": "芯片学习地图：从自己做一颗 CPU 开始",
+    "description": "一份从数字逻辑、版图到微架构和小系统的五步学习计划，每一步只看一个过关标准。",
+    "date": "2026-12-19",
+    "updated": null,
+    "type": "Note",
+    "topics": [
+      "Digital Circuits",
+      "Systems"
+    ],
+    "status": "working",
+    "project": "mini-cpu",
+    "series": null,
+    "featured": false,
+    "url": "/writing/chip-learning-map/"
+  },
+  {
     "title": "Separating measured cough-model runs from the experiment plan",
     "description": "A subject-disjoint Coswara pipeline, compact teacher–student baselines, and the evidence boundary before any clinical or SOTA claim.",
     "date": "2026-04-27",

@@ -321,6 +321,77 @@ h2:has(+.project-index),h2:has(+.entry-list){
   cursor:pointer;
   font-weight:700
 }
+.layer-map{
+  margin:1.5rem 0;
+  border-top:1px solid var(--line)
+}
+.prose .layer-map details{
+  margin:0;
+  padding:0;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:none
+}
+.prose .layer-map summary{
+  display:grid;
+  grid-template-columns:5rem 11.5rem minmax(0,1fr) 1rem;
+  gap:.1rem .8rem;
+  align-items:baseline;
+  padding:.55rem .3rem;
+  font-weight:400;
+  list-style:none
+}
+.layer-map summary::-webkit-details-marker{
+  display:none
+}
+.layer-map summary::after{
+  content:"+";
+  color:var(--muted);
+  text-align:right
+}
+.layer-map details[open] summary::after{
+  content:"−"
+}
+.layer-map summary:hover{
+  background:var(--code)
+}
+.layer-step,.layer-question,.layer-map dt{
+  color:var(--muted);
+  font-size:.86rem
+}
+.layer-name{
+  font-weight:700
+}
+.layer-map .now .layer-step,.layer-map .now .layer-name{
+  color:var(--link)
+}
+.layer-map dl{
+  display:grid;
+  grid-template-columns:5rem minmax(0,1fr);
+  gap:.2rem .8rem;
+  margin:0;
+  padding:.1rem .3rem .8rem;
+  font-size:.9rem
+}
+.layer-map dd{
+  margin:0
+}
+@media(max-width:620px){
+  .prose .layer-map summary{
+    grid-template-columns:4.2rem minmax(0,1fr) 1rem
+  }
+  .layer-question{
+    grid-column:2;
+    grid-row:2
+  }
+  .layer-map summary::after{
+    grid-column:3;
+    grid-row:1
+  }
+  .layer-map dl{
+    grid-template-columns:4.2rem minmax(0,1fr)
+  }
+}
 .prose figure{
   margin:1.5rem 0
 }

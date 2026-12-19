@@ -14,6 +14,16 @@
   <category>Digital Circuits</category>
 </item>
 <item>
+  <title>芯片学习地图：从自己做一颗 CPU 开始</title>
+  <link>https://ziyu.mnilab.cn/writing/chip-learning-map</link>
+  <guid isPermaLink="true">https://ziyu.mnilab.cn/writing/chip-learning-map</guid>
+  <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+  <description>一份从数字逻辑、版图到微架构和小系统的五步学习计划，每一步只看一个过关标准。</description>
+  <category>Note</category>
+  <category>Digital Circuits</category>
+  <category>Systems</category>
+</item>
+<item>
   <title>Sharing two 8-GPU servers with Slurm</title>
   <link>https://ziyu.mnilab.cn/writing/sharing-gpu-servers</link>
   <guid isPermaLink="true">https://ziyu.mnilab.cn/writing/sharing-gpu-servers</guid>
