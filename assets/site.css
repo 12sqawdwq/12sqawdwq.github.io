@@ -493,13 +493,22 @@ footer{
     object-position:top
   }
   .project-grid li:first-child{
-    display:grid;
-    grid-column:1/-1;
-    grid-template-columns:1fr 1fr;
-    gap:.8rem 1.6rem
-  }
-  .project-grid li:first-child .project-image{
     grid-column:1/-1
+  }
+  .project-grid li:first-child>div{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:.2rem 1.2rem
+  }
+  .project-grid li:first-child>div>*{
+    margin:0
+  }
+  .project-grid li:first-child>div>span{
+    margin-right:auto
+  }
+  .project-grid li:first-child p{
+    max-width:none
   }
   .project-grid li:not(:has(.project-image)){
     padding-top:1rem;
