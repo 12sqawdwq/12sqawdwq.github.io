@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img" aria-label="Exclusive OR built from four NAND2 gates" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><title>Exclusive OR built from four NAND2 gates</title><rect width="700" height="300" fill="#fff"/>
+<polyline points="50,88 360,88" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="120,88 120,148 200,148" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<circle cx="120" cy="88" r="3.4" fill="#4b5157"/>
+<polyline points="50,232 360,232" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="120,232 120,172 200,172" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<circle cx="120" cy="232" r="3.4" fill="#4b5157"/>
+<polyline points="264,160 310,160" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<circle cx="310" cy="160" r="3.4" fill="#4b5157"/>
+<polyline points="360,112 310,112 310,208 360,208" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="424,100 470,100 470,148 520,148" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="424,220 470,220 470,172 520,172" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="584,160 650,160" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<path d="M200 134h28a26 26 0 0 1 0 52h-28z" fill="#eef3fa" stroke="#1f5fa8" stroke-width="1.8"/><circle cx="259" cy="160" r="5" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="225" y="165" font-size="14" font-weight="700" fill="#1f5fa8" text-anchor="middle">1</text>
+<path d="M360 74h28a26 26 0 0 1 0 52h-28z" fill="#eef3fa" stroke="#1f5fa8" stroke-width="1.8"/><circle cx="419" cy="100" r="5" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="385" y="105" font-size="14" font-weight="700" fill="#1f5fa8" text-anchor="middle">2</text>
+<path d="M360 194h28a26 26 0 0 1 0 52h-28z" fill="#eef3fa" stroke="#1f5fa8" stroke-width="1.8"/><circle cx="419" cy="220" r="5" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="385" y="225" font-size="14" font-weight="700" fill="#1f5fa8" text-anchor="middle">3</text>
+<path d="M520 134h28a26 26 0 0 1 0 52h-28z" fill="#eef3fa" stroke="#1f5fa8" stroke-width="1.8"/><circle cx="579" cy="160" r="5" fill="#fff" stroke="#1f5fa8" stroke-width="1.8"/>
+<text x="545" y="165" font-size="14" font-weight="700" fill="#1f5fa8" text-anchor="middle">4</text>
+<text x="38" y="93" font-size="16" font-weight="700" fill="#1f2328" text-anchor="middle">A</text>
+<text x="38" y="237" font-size="16" font-weight="700" fill="#1f2328" text-anchor="middle">B</text>
+<text x="286" y="150" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">M</text>
+<text x="448" y="90" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">P</text>
+<text x="448" y="240" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">Q</text>
+<text x="664" y="165" font-size="16" font-weight="700" fill="#1f2328" text-anchor="middle">Y</text>
+<text x="350" y="282" font-size="13.5" font-weight="400" fill="#5b6168" text-anchor="middle">M = NAND(A, B)  ·  P = NAND(A, M)  ·  Q = NAND(B, M)  ·  Y = NAND(P, Q)</text>
+</svg>

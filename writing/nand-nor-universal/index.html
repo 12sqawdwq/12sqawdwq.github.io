@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Why CMOS favours NAND over NOR, and a short proof that either two-input gate can build every combinational logic function.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="One gate is enough: NAND, NOR and the smallest unit of logic — Ziyu Zhao (Victor)">
+  <meta property="og:description" content="Why CMOS favours NAND over NOR, and a short proof that either two-input gate can build every combinational logic function.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://ziyu.mnilab.cn/writing/nand-nor-universal">
+  <link rel="alternate" type="application/rss+xml" title="Writing RSS" href="/writing/rss.xml">
+  <link rel="stylesheet" href="/assets/site.css?v=3eef115c">
+  <title>One gate is enough: NAND, NOR and the smallest unit of logic — Ziyu Zhao (Victor)</title>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="/">Ziyu Zhao (Victor)</a>
+      <nav aria-label="Primary navigation"><ul><li><a href="/">Home</a></li><li><a href="/projects/">Projects</a></li><li><a aria-current="page" href="/writing/">Writing</a></li><li><a href="/MPCE/">MPCE</a></li><li><a href="/#learning">Study guide</a></li><li><a href="/CV_Ziyu_Zhao_final.pdf">CV</a></li><li><a href="https://github.com/12sqawdwq">GitHub</a></li></ul></nav>
+    </div>
+  </header>
+  <main class="wrap article-wrap" id="content"><article>
+    <header class="article-heading">
+      <p class="eyebrow">Note</p>
+      <h1>One gate is enough: NAND, NOR and the smallest unit of logic</h1>
+      <p class="article-description">Why CMOS favours NAND over NOR, and a short proof that either two-input gate can build every combinational logic function.</p>
+      <p class="entry-meta">Dec 19, 2026 · <a href="/writing/notes/">Note</a> · <a href="/writing/topics/digital-circuits/">Digital Circuits</a></p>
+
+
+    </header>
+    <div class="prose"><p>The simplest CMOS gate is the inverter: one PMOS transistor and one NMOS transistor. It has a single input, so it can never combine two signals. Chain as many inverters as you like and the output is still A or its complement.</p>
+<p>The smallest useful building block therefore needs two inputs. NAND2 and NOR2 each take four transistors, and <strong>either one, used alone, can build any combinational logic function</strong>. Between the two, CMOS designers prefer NAND. This note explains the preference first, then proves the claim.</p>
+<h2 id="nand-wins-because-it-stacks-the-faster-transistor" tabindex="-1">NAND wins because it stacks the faster transistor</h2>
+<p>A static CMOS gate has a PMOS network that pulls the output up and an NMOS network that pulls it down. One network is in parallel and the other is in series.</p>
+<div class="table-scroll"><img src="/assets/writing/nand-nor-universal/transistors.svg" width="760" height="372" style="min-width:640px" alt="Transistor schematics. NAND2 has two parallel PMOS of width 2 above two series NMOS of width 2. NOR2 has two series PMOS of width 4 above two parallel NMOS of width 1."></div>
+<p>Two transistors in series have twice the resistance of one, so each must be twice as wide to deliver the same current. The cost depends on which type is stacked. In the textbook model, electrons move about twice as easily as holes, so a PMOS already needs width 2 to match an NMOS of width 1.</p>
+<ul>
+<li><strong>NAND2 stacks NMOS.</strong> Each NMOS grows from 1 to 2 and each PMOS stays at 2. One input drives a total width of 4.</li>
+<li><strong>NOR2 stacks PMOS.</strong> Each PMOS grows from 2 to 4 and each NMOS stays at 1. One input drives a total width of 5.</li>
+</ul>
+<p>An inverter with the same drive presents a width of 3. Dividing by it gives the <em>logical effort</em>, the extra input load a gate costs for the same output current: 4/3 for NAND2 and 5/3 for NOR2 (<a href="https://pages.hmc.edu/harris/research/letalk.pdf">Harris, logical effort lecture</a>). NAND2 is also smaller, with a total transistor width of 8 against 10.</p>
+<h3 id="finfets-narrow-the-gap-without-closing-it" tabindex="-1">FinFETs narrow the gap without closing it</h3>
+<p>The 2:1 ratio belongs to older planar processes. In the FinFET nodes studied by <a href="https://sites.gc.sjtu.edu.cn/xinfei-guo/wp-content/uploads/sites/27/2021/05/pdf.pdf">Guo et al. (2017)</a>, PMOS and NMOS devices with the same number of fins drive nearly equal current. Their simulations still found NOR slower than NAND:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th style="text-align:right">NAND logical effort</th>
+<th style="text-align:right">NOR logical effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Textbook, 2:1</td>
+<td style="text-align:right">1.33</td>
+<td style="text-align:right">1.67</td>
+</tr>
+<tr>
+<td>130 nm bulk</td>
+<td style="text-align:right">1.14</td>
+<td style="text-align:right">1.54</td>
+</tr>
+<tr>
+<td>28 nm FDSOI</td>
+<td style="text-align:right">1.11</td>
+<td style="text-align:right">1.52</td>
+</tr>
+<tr>
+<td>1× nm FinFET</td>
+<td style="text-align:right">1.06</td>
+<td style="text-align:right">1.34</td>
+</tr>
+<tr>
+<td>7 nm FinFET</td>
+<td style="text-align:right">1.35</td>
+<td style="text-align:right">1.59</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="real-chips-use-both-and-much-more" tabindex="-1">Real chips use both, and much more</h3>
+<p>A standard-cell library offers far more than one gate. The open <a href="https://github.com/The-OpenROAD-Project/OpenROAD/blob/master/test/Nangate45/Nangate45_stdcell.lef">Nangate 45 nm library</a>, for example, has inverters, NAND and NOR gates with two to four inputs, XOR gates, multiplexers and compound AND-OR-invert cells. A synthesis tool picks the mix that meets the timing, area and power targets. NAND is the usual preference when either gate would do, and NOR appears wherever it makes the surrounding logic simpler.</p>
+<h2 id="proof-step-1-and-or-and-not-build-everything" tabindex="-1">Proof, step 1: AND, OR and NOT build everything</h2>
+<p>Any combinational function can be written as a truth table, with one output for each combination of inputs. Turn the table into a circuit in two moves:</p>
+<ol>
+<li>For each row whose output is 1, AND all the inputs together, inverting those that are 0 in that row. This term is 1 for that row and 0 for every other row.</li>
+<li>OR all the terms together. The result is 1 exactly on the rows where the table says 1.</li>
+</ol>
+<p>If no row outputs 1, the function is the constant 0, which is A AND (NOT A).</p>
+<p>Take XOR, which is 1 for the rows 01 and 10. The recipe gives (NOT A AND B) OR (A AND NOT B). The same steps work for any number of inputs, so AND, OR and NOT are enough. Gates with more inputs are chains of two-input gates.</p>
+<h2 id="proof-step-2-one-gate-builds-all-three" tabindex="-1">Proof, step 2: one gate builds all three</h2>
+<p>It remains to make NOT, AND and OR from a single gate type.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>From NAND2 only</th>
+<th style="text-align:right">Gates</th>
+<th>From NOR2 only</th>
+<th style="text-align:right">Gates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOT A</td>
+<td>NAND(A, A)</td>
+<td style="text-align:right">1</td>
+<td>NOR(A, A)</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>A AND B</td>
+<td>NOT of NAND(A, B)</td>
+<td style="text-align:right">2</td>
+<td>NOR(NOT A, NOT B)</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>A OR B</td>
+<td>NAND(NOT A, NOT B)</td>
+<td style="text-align:right">3</td>
+<td>NOT of NOR(A, B)</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three-gate entries are De Morgan's laws. NAND(NOT A, NOT B) is 0 only when NOT A and NOT B are both 1, meaning A and B are both 0. That is OR. Swap the roles of 0 and 1 and the same argument gives AND from NOR.</p>
+<p>Step 1 reduces every function to AND, OR and NOT. Step 2 reduces those to NAND2 alone, or to NOR2 alone. <strong>So each gate is universal by itself.</strong> ∎</p>
+<p>As a check, I ran both constructions by script on every function of one, two and three inputs. All 276 truth tables matched, for NAND2 and for NOR2.</p>
+<h2 id="four-nand-gates-make-an-xor" tabindex="-1">Four NAND gates make an XOR</h2>
+<p>The proof guarantees that a circuit exists, not that it is small. Followed literally, the recipe builds XOR from nine NAND2 gates: two for the inversions, four for the two ANDs and three for the OR. Sharing one intermediate signal brings it down to four.</p>
+<div class="table-scroll"><img src="/assets/writing/nand-nor-universal/xor.svg" width="700" height="300" style="min-width:600px" alt="XOR from four NAND2 gates. Gate 1 takes A and B and produces M. Gate 2 takes A and M and produces P. Gate 3 takes B and M and produces Q. Gate 4 takes P and Q and produces Y."></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">A</th>
+<th style="text-align:right">B</th>
+<th style="text-align:right">M</th>
+<th style="text-align:right">P</th>
+<th style="text-align:right">Q</th>
+<th style="text-align:right">Y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Finding the smaller circuit is the synthesis tool's job, and a richer cell library gives it more ways to do so.</p>
+<h2 id="memory-needs-feedback" tabindex="-1">Memory needs feedback</h2>
+<p>The proof covers combinational logic, where the output depends only on the present inputs. A processor also has to remember. The same gate can do that once its output feeds back: cross-couple two NAND2 gates, each output driving an input of the other, and they form an SR latch that holds one bit. Flip-flops and registers can be built from latches like this.</p>
+<p>So NAND2 gates and wires are enough, in principle, for all the digital logic in a processor, storage included.</p>
+<p>One name causes confusion. <em>NAND flash</em> is called that because its memory cells sit in series, like the NMOS stack in a NAND gate. It describes how a storage array is wired and has no bearing on which logic gates a chip uses.</p>
+</div>
+
+  </article>
+  <section class="related"><h2>Related writing</h2><p class="quiet">No public entries yet.</p></section></main>
+  <footer><div class="wrap">Static HTML generated from frontmatter and Markdown · no client-side framework · no analytics</div></footer>
+</body>
+</html>

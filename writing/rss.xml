@@ -5,6 +5,15 @@
 <description>Essays, build notes, research notes, and working technical notes.</description>
 <language>en</language>
 <item>
+  <title>One gate is enough: NAND, NOR and the smallest unit of logic</title>
+  <link>https://ziyu.mnilab.cn/writing/nand-nor-universal</link>
+  <guid isPermaLink="true">https://ziyu.mnilab.cn/writing/nand-nor-universal</guid>
+  <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+  <description>Why CMOS favours NAND over NOR, and a short proof that either two-input gate can build every combinational logic function.</description>
+  <category>Note</category>
+  <category>Digital Circuits</category>
+</item>
+<item>
   <title>Sharing two 8-GPU servers with Slurm</title>
   <link>https://ziyu.mnilab.cn/writing/sharing-gpu-servers</link>
   <guid isPermaLink="true">https://ziyu.mnilab.cn/writing/sharing-gpu-servers</guid>

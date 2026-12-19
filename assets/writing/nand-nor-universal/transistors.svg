@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" width="760" height="372" role="img" aria-label="Transistor schematics: NAND2 stacks two NMOS of width 2, NOR2 stacks two PMOS of width 4" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><title>Transistor schematics: NAND2 stacks two NMOS of width 2, NOR2 stacks two PMOS of width 4</title><rect width="760" height="372" fill="#fff"/>
+<text x="190" y="28" font-size="17" font-weight="700" fill="#1f2328" text-anchor="middle">NAND2</text>
+<text x="190" y="332" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">NMOS in series · logical effort 4/3</text>
+<text x="60" y="70" font-size="13" font-weight="400" fill="#5b6168" text-anchor="end">VDD</text>
+<polyline points="70,65 310,65" fill="none" stroke="#4b5157" stroke-width="2.2"/>
+<text x="60" y="303" font-size="13" font-weight="400" fill="#5b6168" text-anchor="end">GND</text>
+<polyline points="70,298 310,298" fill="none" stroke="#4b5157" stroke-width="2.2"/>
+<text x="570" y="28" font-size="17" font-weight="700" fill="#1f2328" text-anchor="middle">NOR2</text>
+<text x="570" y="332" font-size="14" font-weight="400" fill="#1f2328" text-anchor="middle">PMOS in series · logical effort 5/3</text>
+<text x="440" y="70" font-size="13" font-weight="400" fill="#5b6168" text-anchor="end">VDD</text>
+<polyline points="450,65 690,65" fill="none" stroke="#4b5157" stroke-width="2.2"/>
+<text x="440" y="303" font-size="13" font-weight="400" fill="#5b6168" text-anchor="end">GND</text>
+<polyline points="450,298 690,298" fill="none" stroke="#4b5157" stroke-width="2.2"/>
+<rect x="130" y="162" width="95" height="120" rx="6" fill="#1f5fa8" opacity=".11"/>
+<polyline points="130,65 130,70" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="130,70 130,87 119,87" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="130,130 130,113 119,113" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="119,82 119,118" fill="none" stroke="#b3541e" stroke-width="3"/>
+<polyline points="112,86 112,114" fill="none" stroke="#b3541e" stroke-width="3"/>
+<circle cx="107" cy="100" r="4" fill="#fff" stroke="#b3541e" stroke-width="1.7"/>
+<polyline points="103,100 86,100" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<text x="78" y="105" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">A</text>
+<text x="139" y="105" font-size="15" font-weight="700" fill="#b3541e" text-anchor="start">2</text>
+<polyline points="260,65 260,70" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="260,70 260,87 249,87" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="260,130 260,113 249,113" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="249,82 249,118" fill="none" stroke="#b3541e" stroke-width="3"/>
+<polyline points="242,86 242,114" fill="none" stroke="#b3541e" stroke-width="3"/>
+<circle cx="237" cy="100" r="4" fill="#fff" stroke="#b3541e" stroke-width="1.7"/>
+<polyline points="233,100 216,100" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<text x="208" y="105" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">B</text>
+<text x="269" y="105" font-size="15" font-weight="700" fill="#b3541e" text-anchor="start">2</text>
+<polyline points="130,130 260,130" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="195,130 195,162" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="195,146 325,146" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<circle cx="195" cy="146" r="3.4" fill="#4b5157"/>
+<circle cx="195" cy="130" r="3.4" fill="#4b5157"/>
+<text x="338" y="151" font-size="16" font-weight="700" fill="#1f2328" text-anchor="middle">Y</text>
+<polyline points="195,162 195,179 184,179" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="195,222 195,205 184,205" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="184,174 184,210" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<polyline points="177,178 177,206" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<polyline points="177,192 151,192" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<text x="143" y="197" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">A</text>
+<text x="204" y="197" font-size="15" font-weight="700" fill="#1f5fa8" text-anchor="start">2</text>
+<polyline points="195,222 195,239 184,239" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="195,282 195,265 184,265" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="184,234 184,270" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<polyline points="177,238 177,266" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<polyline points="177,252 151,252" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<text x="143" y="257" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">B</text>
+<text x="204" y="257" font-size="15" font-weight="700" fill="#1f5fa8" text-anchor="start">2</text>
+<polyline points="195,282 195,298" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<rect x="510" y="72" width="95" height="120" rx="6" fill="#b3541e" opacity=".11"/>
+<polyline points="575,65 575,72" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="575,72 575,89 564,89" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="575,132 575,115 564,115" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="564,84 564,120" fill="none" stroke="#b3541e" stroke-width="3"/>
+<polyline points="557,88 557,116" fill="none" stroke="#b3541e" stroke-width="3"/>
+<circle cx="552" cy="102" r="4" fill="#fff" stroke="#b3541e" stroke-width="1.7"/>
+<polyline points="548,102 531,102" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<text x="523" y="107" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">A</text>
+<text x="584" y="107" font-size="15" font-weight="700" fill="#b3541e" text-anchor="start">4</text>
+<polyline points="575,132 575,149 564,149" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="575,192 575,175 564,175" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="564,144 564,180" fill="none" stroke="#b3541e" stroke-width="3"/>
+<polyline points="557,148 557,176" fill="none" stroke="#b3541e" stroke-width="3"/>
+<circle cx="552" cy="162" r="4" fill="#fff" stroke="#b3541e" stroke-width="1.7"/>
+<polyline points="548,162 531,162" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<text x="523" y="167" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">B</text>
+<text x="584" y="167" font-size="15" font-weight="700" fill="#b3541e" text-anchor="start">4</text>
+<polyline points="575,192 575,224" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="575,208 705,208" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<circle cx="575" cy="208" r="3.4" fill="#4b5157"/>
+<circle cx="575" cy="224" r="3.4" fill="#4b5157"/>
+<text x="718" y="213" font-size="16" font-weight="700" fill="#1f2328" text-anchor="middle">Y</text>
+<polyline points="510,224 640,224" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="510,224 510,241 499,241" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="510,284 510,267 499,267" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="499,236 499,272" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<polyline points="492,240 492,268" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<polyline points="492,254 466,254" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<text x="458" y="259" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">A</text>
+<text x="519" y="259" font-size="15" font-weight="700" fill="#1f5fa8" text-anchor="start">1</text>
+<polyline points="510,284 510,298" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="640,224 640,241 629,241" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="640,284 640,267 629,267" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<polyline points="629,236 629,272" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<polyline points="622,240 622,268" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<polyline points="622,254 596,254" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<text x="588" y="259" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">B</text>
+<text x="649" y="259" font-size="15" font-weight="700" fill="#1f5fa8" text-anchor="start">1</text>
+<polyline points="640,284 640,298" fill="none" stroke="#4b5157" stroke-width="1.7"/>
+<text x="380" y="359" font-size="13" font-weight="400" fill="#5b6168" text-anchor="middle">Numbers are transistor widths for the drive of an inverter with PMOS 2 and NMOS 1.</text>
+</svg>

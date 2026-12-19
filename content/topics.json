@@ -9,5 +9,6 @@
   {"name":"Embedded","description":"Microcontrollers, constrained interfaces, firmware, and hardware/software integration."},
   {"name":"Medical AI","description":"Medical-data pipelines and model evaluation with explicit clinical claim boundaries."},
   {"name":"CAD","description":"Parametric geometry, typed design intent, standards, and manufacturing-review boundaries."},
-  {"name":"Robotics","description":"Mobile robots, SLAM, navigation, and closed-loop control on real hardware."}
+  {"name":"Robotics","description":"Mobile robots, SLAM, navigation, and closed-loop control on real hardware."},
+  {"name":"Digital Circuits","description":"Logic gates, transistor-level trade-offs, and the path from Boolean functions to silicon."}
 ]

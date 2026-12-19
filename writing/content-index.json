@@ -183,6 +183,21 @@
     "url": "/writing/microelectronics-tools/"
   },
   {
+    "title": "One gate is enough: NAND, NOR and the smallest unit of logic",
+    "description": "Why CMOS favours NAND over NOR, and a short proof that either two-input gate can build every combinational logic function.",
+    "date": "2026-12-19",
+    "updated": null,
+    "type": "Note",
+    "topics": [
+      "Digital Circuits"
+    ],
+    "status": "published",
+    "project": null,
+    "series": null,
+    "featured": false,
+    "url": "/writing/nand-nor-universal/"
+  },
+  {
     "title": "One shell, two observers: the persistent terminal architecture",
     "description": "How a native broker owns one PTY or ConPTY while an agent and a human share observation and controlled input.",
     "date": "2026-08-06",
